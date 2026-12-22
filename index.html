@@ -160,556 +160,809 @@
 
 <!-- ================= UNIT 1 ================= -->
 <section id="u1">
-  <h2>Unit I · Grid and cloud basics</h2>
-  <p class="small">Start here. Open each card, read the answer, then say the headings out loud.</p>
-  <div class="box tip">
-    <span class="label">Verified sources for Unit I definitions</span>
-    <ul>
-      <li>NIST SP 800-145, The NIST Definition of Cloud Computing (primary source): <a href="https://csrc.nist.gov/pubs/sp/800/145/final">csrc.nist.gov/pubs/sp/800/145/final</a></li>
-      <li>NIST cloud computing definition announcement (2011): <a href="https://nist.gov/news-events/news/2011/10/final-version-nist-cloud-computing-definition-published">nist.gov</a></li>
-      <li>Canadian Centre for Cyber Security, models of cloud computing: <a href="https://cyber.gc.ca/en/guidance/models-cloud-computing-itsap50111">cyber.gc.ca</a></li>
-    </ul>
-    <p class="small">NIST defines 5 essential characteristics, 3 service models (SaaS, PaaS, IaaS) and 4 deployment models (public, private, community, hybrid). Use NIST's exact wording in exam answers.</p>
-  </div>
+  <h2>Unit I · Introduction to Grid and Cloud Computing</h2>
+  <p class="small">Topic by topic, in RGPV 7-mark format: definition, labelled diagram, point-wise explanation, comparison table, real-world example, advantages/disadvantages/applications, conclusion.</p>
 
   <details class="topic" open>
-    <summary><span>1.1 Define cloud computing; characteristics, advantages and disadvantages</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 1 · Introduction to Grid Computing and Cloud Computing</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Cloud computing</b> is on-demand access to shared computing resources (servers, storage, network, databases, software) over the internet. Resources are provided as services and paid for by usage. NIST defines it with five essential characteristics.</p>
+      <p><b>Grid computing</b> is a distributed computing technology in which geographically distributed, interconnected computers work together on complex problems by sharing processing power, storage and other resources. Many independent computers behave like one powerful system.</p>
+      <p><b>Cloud computing</b> provides computing resources (servers, storage, databases, networking, software) over the Internet on demand. Users pay according to usage instead of buying and maintaining hardware.</p>
 
-      <h4>2. Labelled diagram</h4>
+      <h4>2. Labelled diagrams</h4>
+      <p><b>A. Grid computing architecture</b></p>
 <pre>
-  +------------------------------------------------------+
-  |  USERS: browser | mobile | desktop | IoT devices     |
-  +----------------------------+-------------------------+
-                               |  internet (broad network access)
-  +----------------------------v-------------------------+
-  |  CLOUD SERVICE LAYER: SaaS | PaaS | IaaS              |
-  +----------------------------+-------------------------+
-  |  RESOURCE POOL (virtualized): compute | storage | net |
-  +------------------------------------------------------+
-     self-service, elastic scaling, metered billing
+  USER / APPLICATION  (submits computational tasks)
+          |
+  GRID MIDDLEWARE  (resource discovery, scheduling, security, communication)
+          |
+  GRID RESOURCE POOL
+     [Node 1: CPU]   [Node 2: Storage]   [Node 3: Processing]
+          |   computers connected through a network
+  COMBINED RESULTS  -->  final output to the user
+</pre>
+      <p><b>B. Cloud computing architecture</b></p>
+<pre>
+  CLIENT / FRONT END  (laptop, mobile, desktop, web browser)
+          |
+  INTERNET / NETWORK
+          |
+  CLOUD SERVICE PROVIDER
+     Cloud management and resource allocation
+     Service models:  SaaS (software) | PaaS (platform) | IaaS (infrastructure)
+          |
+  CLOUD INFRASTRUCTURE (servers, storage, virtual machines, network, databases)
 </pre>
 
-      <h4>3. Point-wise explanation: characteristics</h4>
+      <h4>3. Point-wise explanation</h4>
+      <p><b>Working of grid computing</b></p>
       <ul>
-        <li><b>On-demand self-service:</b> users provision resources without asking the provider.</li>
-        <li><b>Broad network access:</b> reached through standard devices and networks.</li>
-        <li><b>Resource pooling:</b> multi-tenant sharing of resources, assigned dynamically.</li>
-        <li><b>Rapid elasticity:</b> capacity scales up and down with demand.</li>
-        <li><b>Measured service:</b> usage is metered; users pay for what they consume.</li>
+        <li><b>Resource sharing:</b> computers share processing, storage and capability.</li>
+        <li><b>Task distribution:</b> a large problem is split into independent subtasks.</li>
+        <li><b>Scheduling:</b> middleware finds free resources and assigns tasks.</li>
+        <li><b>Parallel processing:</b> many machines run subtasks at the same time.</li>
+        <li><b>Communication and result collection:</b> nodes exchange data; results are combined.</li>
+        <li><b>Monitoring:</b> middleware tracks resources and task progress.</li>
+      </ul>
+      <p><b>Working of cloud computing</b></p>
+      <ul>
+        <li><b>Request:</b> the user asks for a service over the Internet.</li>
+        <li><b>Authentication:</b> the provider verifies identity and permissions.</li>
+        <li><b>Allocation:</b> resources are assigned dynamically.</li>
+        <li><b>Virtualization:</b> physical resources are split into virtual machines.</li>
+        <li><b>Delivery, monitoring and billing:</b> the service runs, usage is tracked, and the user is charged.</li>
       </ul>
 
-      <h4>4. Advantages and disadvantages</h4>
+      <h4>4. Comparison table: Grid vs Cloud</h4>
       <table>
-        <tr><th>Advantages</th><th>Disadvantages</th></tr>
-        <tr><td>Low upfront cost (pay as you go)</td><td>Depends on internet connectivity</td></tr>
-        <tr><td>Scalable and elastic</td><td>Security and privacy concerns with third-party data</td></tr>
-        <tr><td>Accessible from anywhere</td><td>Vendor lock-in; hard to migrate</td></tr>
-        <tr><td>Managed backup and disaster recovery</td><td>Limited control over infrastructure</td></tr>
-        <tr><td>Fast deployment</td><td>Recurring cost can exceed owning for steady loads</td></tr>
+        <tr><th>Basis</th><th>Grid computing</th><th>Cloud computing</th></tr>
+        <tr><td>Meaning</td><td>Combines distributed computers to solve problems</td><td>Delivers computing services over the Internet</td></tr>
+        <tr><td>Main objective</td><td>Distributed resource sharing and computation</td><td>On-demand service delivery</td></tr>
+        <tr><td>Architecture</td><td>Distributed</td><td>Centralised or distributed cloud infrastructure</td></tr>
+        <tr><td>Ownership</td><td>Many organisations or individuals</td><td>Generally the cloud provider</td></tr>
+        <tr><td>Scalability</td><td>Limited by available grid nodes</td><td>Highly elastic</td></tr>
+        <tr><td>Cost model</td><td>Resource sharing or project-based</td><td>Pay as you use, or subscription</td></tr>
+        <tr><td>Virtualization</td><td>Not compulsory</td><td>Widely used</td></tr>
+        <tr><td>Management</td><td>Grid middleware</td><td>Cloud management platform</td></tr>
+        <tr><td>Applications</td><td>Scientific research, simulation</td><td>Hosting, storage, applications, databases</td></tr>
       </table>
 
-      <h4>5. Real-world example</h4>
-      <p><b>Online exam portal.</b> A university runs its result site on cloud servers. During result day traffic jumps; elastic scaling adds servers automatically. After the peak, the extra servers are released and the university pays only for what it used.</p>
+      <h4>5. Real-world examples</h4>
+      <p><b>Grid:</b> a climate research group splits a simulation across hundreds of computers. Each machine computes one part at the same time, and the results are combined into the final forecast.</p>
+      <p><b>Cloud:</b> a student uploads a document from a laptop to Google Drive, opens it on a phone, and shares it with classmates. No personal storage server is needed.</p>
 
-      <h4>6. Applications</h4>
-      <p>E-mail (Gmail), file storage (Google Drive, Dropbox), online education, e-commerce, big data analytics, software testing and development environments.</p>
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Grid advantages:</b> high processing power, uses idle machines, cheaper than a supercomputer, parallel processing. <b>Disadvantages:</b> complex management, network dependency, security across organisations, compatibility, scheduling difficulty. <b>Applications:</b> scientific research, weather forecasting, medical research, engineering simulation.</li>
+        <li><b>Cloud advantages:</b> lower cost, scalability, anywhere access, backup and recovery, automatic updates. <b>Disadvantages:</b> Internet dependency, security risks, downtime, vendor lock-in, limited control. <b>Applications:</b> online education, e-commerce, storage and backup, web hosting, AI and machine learning.</li>
+      </ul>
 
       <h4>7. Conclusion</h4>
-      <p>Cloud computing turns IT from a fixed asset into a flexible, metered service. Its main value is elasticity with lower upfront cost, but security and vendor dependence must be managed.</p>
+      <p>Grid computing focuses on combining distributed resources to solve large problems. Cloud computing provides scalable services on demand over the Internet. Both improve resource use and computing efficiency.</p>
 
-      <div class="pq"><b>Likely questions:</b> (1) Define cloud computing; explain its characteristics, advantages and disadvantages. <span class="small">(Jun 2025 Q1a)</span></div>
+      <div class="pq"><b>Likely questions:</b> Explain grid computing and cloud computing. Differentiate them with suitable examples. (Dec 2025 Q1a)</div>
     </div>
   </details>
 
-  <details class="topic" open>
-    <summary><span>1.2 Grid computing vs cloud computing</span><span class="pri vh">Very High</span></summary>
+  <details class="topic">
+    <summary><span>Topic 2 · Characteristics of Cloud Computing</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Grid computing</b> connects many geographically distributed, heterogeneous computers, often owned by different organisations, to solve one large problem together. <b>Cloud computing</b> offers computing as a service from a provider's data centre, delivered on demand and billed by usage.</p>
-      <p><i>Example:</i> the Worldwide LHC Computing Grid shares CERN experiment data across universities; Amazon EC2 rents virtual servers to any customer by the hour.</p>
+      <p>NIST defines cloud computing as ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources that can be rapidly provisioned and released with minimal management effort or provider interaction. Its <b>five essential characteristics</b> are the defining features.</p>
 
-      <h4>2. Comparison table</h4>
-      <table>
-        <tr><th>Aspect</th><th>Grid computing</th><th>Cloud computing</th></tr>
-        <tr><td>Purpose</td><td>Share resources to solve large (often scientific) problems</td><td>Deliver IT as a service to customers</td></tr>
-        <tr><td>Ownership</td><td>Distributed among many organisations</td><td>Owned and run by one provider</td></tr>
-        <tr><td>Resources</td><td>Heterogeneous, mostly batch-oriented</td><td>Virtualized, homogeneous pools</td></tr>
-        <tr><td>Access and allocation</td><td>Scheduler and agreements between members</td><td>Self-service, pay per use</td></tr>
-        <tr><td>Scalability</td><td>Limited by member nodes and coordination</td><td>Elastic, near-unlimited on demand</td></tr>
-        <tr><td>Business model</td><td>Collaboration, community</td><td>Commercial, metered</td></tr>
-        <tr><td>Example</td><td>SETI@home, WLCG</td><td>AWS EC2, Azure, Google Cloud</td></tr>
-      </table>
+      <h4>2. Labelled diagram</h4>
+<pre>
+              +-------------------------------+
+              |      CLOUD CHARACTERISTICS     |
+              +-------------------------------+
+   +--------------+  +---------------+  +-----------------+
+   | On-demand    |  | Broad network |  | Resource        |
+   | self-service |  | access        |  | pooling         |
+   +--------------+  +---------------+  +-----------------+
+   +--------------+  +---------------+
+   | Rapid        |  | Measured      |
+   | elasticity   |  | service       |
+   +--------------+  +---------------+
+</pre>
 
       <h4>3. Point-wise explanation</h4>
       <ul>
-        <li><b>Virtualization:</b> cloud relies heavily on it; classic grids mostly run jobs on physical nodes.</li>
-        <li><b>Management:</b> grids are managed by a federation of members; clouds by one provider.</li>
-        <li><b>Interface:</b> grids use middleware (e.g. Globus); clouds use web APIs and consoles.</li>
+        <li><b>On-demand self-service:</b> users get resources without asking a person at the provider.</li>
+        <li><b>Broad network access:</b> services reached over standard networks and devices.</li>
+        <li><b>Resource pooling:</b> many customers share resources; they are assigned and reassigned dynamically (multi-tenant).</li>
+        <li><b>Rapid elasticity:</b> capacity scales out and in with demand, in some cases automatically.</li>
+        <li><b>Measured service:</b> usage is metered and reported, so customers pay for what they consume.</li>
+        <li><b>Also common:</b> virtualization and cost efficiency (no large upfront hardware purchase).</li>
       </ul>
 
-      <h4>4. Advantages, disadvantages and applications</h4>
+      <h4>4. Comparison table: traditional IT vs cloud</h4>
+      <table>
+        <tr><th>Basis</th><th>Traditional IT</th><th>Cloud</th></tr>
+        <tr><td>Provisioning</td><td>Weeks, through procurement</td><td>Minutes, self-service</td></tr>
+        <tr><td>Capacity</td><td>Fixed; often idle or overloaded</td><td>Elastic, follows demand</td></tr>
+        <tr><td>Payment</td><td>Upfront purchase</td><td>Pay per use</td></tr>
+        <tr><td>Access</td><td>Local or private network</td><td>Broad network access</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>An exam-result website runs on two servers normally. On result day, traffic rises tenfold; the cloud adds servers within minutes. The university is billed only for the extra hours.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Grid advantages:</b> harnesses idle machines, cheap for large research problems. <b>Disadvantages:</b> complex to set up, uneven security across members.</li>
-        <li><b>Cloud advantages:</b> elastic, easy to start, managed. <b>Disadvantages:</b> recurring cost, vendor dependence.</li>
-        <li><b>Applications:</b> grid: climate modelling, genome analysis, physics. Cloud: web hosting, SaaS, analytics.</li>
+        <li><b>Advantages:</b> flexibility, lower cost, fast deployment, global access.</li>
+        <li><b>Disadvantages:</b> depends on connectivity, shared-tenant security concerns, metering can hide cost growth.</li>
+        <li><b>Applications:</b> web hosting, e-mail, storage, testing environments, seasonal workloads.</li>
       </ul>
 
-      <h4>5. Conclusion</h4>
-      <p>Grid is a collaborative model for sharing resources across organisations; cloud is a commercial, on-demand model from a single provider.</p>
+      <h4>7. Conclusion</h4>
+      <p>The five characteristics together make cloud computing a flexible, metered service rather than a fixed asset.</p>
 
-      <div class="pq"><b>Likely questions:</b> (1) Differentiate grid and cloud computing in terms of various aspects with suitable examples. <span class="small">(Dec 2025 Q1a)</span></div>
+      <div class="pq"><b>Likely questions:</b> Explain the characteristics of cloud computing. (Dec 2025 Q1 topic, Jun 2025 Q1a)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>1.3 Cloud computing architecture: essential components</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 3 · Components of Cloud Computing and Their Interaction</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>Cloud architecture is the set of layers and components that together deliver cloud services: the front end (user access), the back end (resources and services), the network, and the management and security layers that connect them.</p>
+      <p>The essential components of cloud architecture are the <b>front end</b> (user access), <b>middleware</b> (broker, service manager, billing), the <b>back end</b> (virtual resources and services), the <b>network</b>, and the <b>management and security</b> layers that connect them.</p>
 
       <h4>2. Labelled diagram</h4>
 <pre>
-  FRONT END      : client browser / app  -->  web portal, API gateway
-                         |
-  MIDDLEWARE     : broker, load balancer, service manager, billing
-                         |
-  BACK END       : application servers | VMs (hypervisor) | storage | DB
-                         |
-  INFRASTRUCTURE : physical servers, switches, data centre
-  ---------------------------------------------------------------
-  CROSS-CUTTING  : security | monitoring | SLA management | backup
+  FRONT END       : browser / app  -->  web portal, API gateway
+        |
+  MIDDLEWARE      : broker, load balancer, service manager, billing
+        |
+  BACK END        : application servers | VMs (hypervisor) | storage | database
+        |
+  INFRASTRUCTURE  : physical servers, switches, data centre
+  -------------------------------------------------------------
+  CROSS-CUTTING   : security | monitoring | SLA management | backup
 </pre>
 
-      <h4>3. Point-wise explanation: components and interaction</h4>
+      <h4>3. Point-wise explanation: interaction</h4>
       <ul>
-        <li><b>Client / front end:</b> user sends a request through a browser or API.</li>
-        <li><b>Service manager / broker:</b> checks identity and entitlement, then selects resources.</li>
-        <li><b>Hypervisor and VMs:</b> create the virtual machines that run the service.</li>
-        <li><b>Storage and database:</b> hold data for the service.</li>
-        <li><b>Monitoring and SLA:</b> track performance and make sure service levels are met.</li>
-        <li><b>Interaction:</b> request enters the front end, the broker routes it to a VM, the VM reads or writes storage, and the response returns the same way. Monitoring watches the whole chain.</li>
+        <li><b>Front end:</b> the user sends a request through a browser or API.</li>
+        <li><b>Broker or service manager:</b> checks entitlement and selects resources.</li>
+        <li><b>Hypervisor and VMs:</b> run the service.</li>
+        <li><b>Storage and database:</b> hold the data.</li>
+        <li><b>Monitoring and SLA:</b> track performance and service levels.</li>
+        <li><b>Flow:</b> request enters the front end, the broker routes it to a VM, the VM reads or writes storage, and the response returns the same way while monitoring watches the chain.</li>
       </ul>
 
-      <h4>4. Real-world example</h4>
-      <p><b>Video streaming on AWS.</b> A viewer's request reaches a load balancer, is routed to a streaming service on EC2 instances, which read video data from S3. Monitoring tools add instances when traffic rises.</p>
+      <h4>4. Comparison table: component and role</h4>
+      <table>
+        <tr><th>Component</th><th>Role</th><th>Example</th></tr>
+        <tr><td>Front end</td><td>User access</td><td>Browser, mobile app</td></tr>
+        <tr><td>Broker / middleware</td><td>Selects and manages resources</td><td>Load balancer, service manager</td></tr>
+        <tr><td>Virtual machines</td><td>Run applications</td><td>Amazon EC2 instance</td></tr>
+        <tr><td>Storage</td><td>Holds data</td><td>Amazon S3</td></tr>
+        <tr><td>Monitoring</td><td>Watches performance and security</td><td>CloudWatch</td></tr>
+      </table>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>5. Real-world example</h4>
+      <p>A video service on AWS: the viewer's request reaches a load balancer, is routed to a streaming service on EC2, which reads video from S3. Monitoring adds instances when traffic rises.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> modular, scalable, easy to add services, centralised control.</li>
-        <li><b>Disadvantages:</b> single-provider dependency; complex integration; network latency.</li>
-        <li><b>Applications:</b> web hosting, online banking, streaming, big data processing.</li>
+        <li><b>Advantages:</b> modular, scalable, easy to add services, central control.</li>
+        <li><b>Disadvantages:</b> single-provider dependence, integration complexity, latency.</li>
+        <li><b>Applications:</b> web hosting, online banking, streaming, big-data processing.</li>
       </ul>
 
-      <h4>6. Conclusion</h4>
-      <p>Each layer hides complexity from the one above it. Seamless service depends on how well the front end, broker, virtual resources and storage work together under common security and monitoring.</p>
+      <h4>7. Conclusion</h4>
+      <p>Each layer hides complexity from the layer above it. Seamless service depends on how well the front end, broker, virtual resources and storage work together under shared security and monitoring.</p>
 
-      <div class="pq"><b>Likely questions:</b> (1) Explain the essential components of cloud computing architecture and how they interact. <span class="small">(Dec 2025 Q1b)</span></div>
+      <div class="pq"><b>Likely questions:</b> Explain the essential components of cloud computing architecture and how they interact to deliver seamless services. (Dec 2025 Q1b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>1.4 Cloud deployment models: public vs private; security in the public model</span><span class="pri h">High</span></summary>
+    <summary><span>Topic 4 · Business and IT Perspective of Cloud Computing</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>A deployment model says who owns the cloud and who can use it. The two basic types in the syllabus are <b>public</b> and <b>private</b>; hybrid and community are combinations or variants.</p>
+      <p>Cloud computing is viewed in two ways. The <b>business perspective</b> looks at cost, speed and market value. The <b>IT perspective</b> looks at how infrastructure is built, run and automated.</p>
 
-      <h4>2. Comparison table</h4>
+      <h4>2. Labelled diagram</h4>
+<pre>
+  BUSINESS PERSPECTIVE                    IT PERSPECTIVE
+  cost (OpEx, not CapEx)                  virtualisation, consolidation
+  speed to market                         automation, self-service
+  agility, scale with demand              standard platforms, APIs
+  focus on core business                  monitoring, DR, security
+          \                                 /
+           +----------- CLOUD ------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Business:</b> converts capital spending into operating spending; launches products faster; scales with revenue; lets staff focus on the core business.</li>
+        <li><b>IT:</b> consolidates servers through virtualisation; automates provisioning; standardises platforms; centralises backup, monitoring and security.</li>
+        <li><b>Shared outcome:</b> better service levels and faster change, with predictable costs when usage is governed.</li>
+      </ul>
+
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>Business view</th><th>IT view</th></tr>
+        <tr><td>Key question</td><td>What does it earn or save?</td><td>How is it built and run?</td></tr>
+        <tr><td>Main metric</td><td>Cost, time to market</td><td>Utilisation, uptime, response time</td></tr>
+        <tr><td>Decision</td><td>Whether to move a service</td><td>How to architect and secure it</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A start-up avoids buying servers for a launch. Business gains a faster launch and lower risk; IT gets a managed platform with automated backups and monitoring.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> lower capital cost, faster delivery, standard operations, business agility.</li>
+        <li><b>Disadvantages:</b> cost can grow if unmanaged; skills gap; dependence on provider processes.</li>
+        <li><b>Applications:</b> start-ups, enterprise IT, government digital services, SaaS businesses.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>The business sees cloud as a source of speed and savings; IT sees it as a way to standardise and automate. Successful adoption needs both views to agree.</p>
+
+      <div class="pq"><b>Likely questions:</b> Discuss the business and IT perspective of cloud computing.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Topic 5 · Requirements for Designing and Deploying Cloud Services</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>Designing a cloud service means deciding what it must do (functional requirements) and how well it must do it (non-functional requirements: scale, availability, security, cost, interoperability and SLA).</p>
+
+      <h4>2. Labelled diagram: deployment steps</h4>
+<pre>
+  REQUIREMENTS --> SERVICE MODEL (IaaS/PaaS/SaaS) --> DEPLOYMENT MODEL
+       --> ARCHITECTURE DESIGN --> BUILD AND TEST --> DEPLOY
+       --> MONITOR AND OPTIMISE  (feedback to requirements)
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Business:</b> target users, budget, time to market.</li>
+        <li><b>Functional:</b> features, data flows, integration with other systems.</li>
+        <li><b>Scalability and elasticity:</b> handle peaks and quiet periods automatically.</li>
+        <li><b>Availability and disaster recovery:</b> redundancy across zones, backup, failover.</li>
+        <li><b>Security and privacy:</b> identity, encryption, network isolation, audit logs.</li>
+        <li><b>Interoperability:</b> open APIs, standard data formats.</li>
+        <li><b>SLA and monitoring:</b> measurable targets for uptime, latency and support.</li>
+      </ul>
+
+      <h4>4. Comparison table: requirement vs design decision</h4>
+      <table>
+        <tr><th>Requirement</th><th>Design decision</th></tr>
+        <tr><td>99.9% uptime</td><td>Two availability zones, load balancer</td></tr>
+        <tr><td>Patient-data privacy</td><td>Encryption at rest and in transit, role-based access</td></tr>
+        <tr><td>Seasonal peaks</td><td>Auto-scaling policy</td></tr>
+        <tr><td>Avoid lock-in</td><td>Open APIs, containers</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A hospital booking app needs 99.9% uptime and strict privacy. The team uses PaaS for speed, deploys across two zones, encrypts patient data and alerts when response time exceeds two seconds.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> fewer redesigns, predictable cost, secure and scalable from the start.</li>
+        <li><b>Disadvantages:</b> requirement analysis takes time; future load is hard to predict.</li>
+        <li><b>Applications:</b> every SaaS, PaaS or IaaS launch.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Good cloud design starts from requirements, not from the tool. Scalability, security, availability and SLA must be designed in before deployment.</p>
+
+      <div class="pq"><b>Likely questions:</b> Discuss the requirements for designing and deploying cloud services. (Dec 2025 Q2a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Topic 6 · Cloud Models: Public vs Private, and Security in the Public Model</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>A <b>deployment model</b> says who owns the cloud and who can use it. NIST defines four models: <b>public</b>, <b>private</b>, <b>community</b> and <b>hybrid</b>. A <b>public cloud</b> is open to the general public (or a large industry group) under registration. A <b>private cloud</b> is provisioned for exclusive use by one organisation, and may be run by the organisation or a third party, on or off premises.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  PUBLIC CLOUD                        PRIVATE CLOUD
+  provider's data centre              organisation's own data centre
+  shared by many tenants              used by one organisation only
+  pay as you go                       high upfront, more control
+  e.g. AWS, Azure, Google Cloud       e.g. OpenStack, Eucalyptus in-house
+</pre>
+
+      <h4>3. Security in the public model</h4>
+      <ul>
+        <li>Data sits on hardware the customer does not own, shared with other tenants.</li>
+        <li>The provider secures the cloud (physical security, hypervisor, network); the customer secures its data, identities and configuration.</li>
+        <li>Key controls: encryption, IAM with MFA, tenant isolation, logging and monitoring, and correct configuration of storage.</li>
+      </ul>
+
+      <h4>4. Comparison table: public vs private</h4>
       <table>
         <tr><th>Basis</th><th>Public cloud</th><th>Private cloud</th></tr>
         <tr><td>Owner</td><td>Third-party provider</td><td>One organisation</td></tr>
-        <tr><td>Users</td><td>Anyone who subscribes (multi-tenant)</td><td>Only the organisation</td></tr>
-        <tr><td>Cost</td><td>Pay as you go; low upfront</td><td>High upfront; more predictable</td></tr>
-        <tr><td>Control and security</td><td>Shared responsibility; less control</td><td>Full control; stronger isolation</td></tr>
+        <tr><td>Users</td><td>Subscribers (multi-tenant)</td><td>Only the organisation</td></tr>
+        <tr><td>Cost</td><td>Low upfront, pay as you go</td><td>High upfront, predictable</td></tr>
+        <tr><td>Control and security</td><td>Shared responsibility, less control</td><td>Full control, stronger isolation</td></tr>
         <tr><td>Scalability</td><td>Very high</td><td>Limited to own hardware</td></tr>
-        <tr><td>Examples</td><td>AWS, Azure, Google Cloud</td><td>OpenStack, Eucalyptus, OpenNebula in-house</td></tr>
       </table>
 
-      <h4>3. Security in the public model</h4>
-      <p>In a public cloud, data sits on hardware the customer does not own. Security relies on provider controls (encryption, identity management, isolation between tenants) and on the customer configuring them correctly. The provider secures the cloud; the customer secures what it puts in the cloud.</p>
+      <h4>5. Real-world example</h4>
+      <p>A bank keeps customer account data in a private cloud for control and compliance, and runs its public website and marketing analytics on a public cloud.</p>
 
-      <h4>4. Real-world example</h4>
-      <p><b>A bank</b> keeps customer account data in a private cloud for control and compliance, and runs its public website and marketing analytics on a public cloud.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Public:</b> cheap, fast to start. Disadvantage: less control, shared risk.</li>
-        <li><b>Private:</b> secure, customisable. Disadvantage: costly, limited elasticity.</li>
-        <li><b>Hybrid:</b> sensitive data on private, burst load on public.</li>
+        <li><b>Public advantages:</b> cheap, fast, scalable. <b>Disadvantages:</b> less control, shared risk. <b>Applications:</b> websites, SaaS, test environments.</li>
+        <li><b>Private advantages:</b> control, isolation, compliance. <b>Disadvantages:</b> costly, limited elasticity. <b>Applications:</b> banks, government, defence.</li>
       </ul>
 
-      <h4>6. Conclusion</h4>
-      <p>Public clouds win on cost and scale; private clouds win on control and security. Most organisations choose by data sensitivity and workload pattern.</p>
+      <h4>7. Conclusion</h4>
+      <p>Public clouds win on cost and scale, private clouds on control. Most organisations choose by data sensitivity and workload pattern, often combining both in a hybrid model.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain the types of cloud models. Discuss security in the public cloud model. Compare public and private clouds. (Dec 2025 Q2b; Jun 2025 Q1b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>1.5 Utility computing and elastic computing</span><span class="pri h">High</span></summary>
+    <summary><span>Topic 7 · Cloud Platforms: Amazon EC2, Google App Engine and Microsoft Azure</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Utility computing</b> means computing power is bought and sold like electricity: metered, pay per use, always available. <b>Elastic computing</b> means the system adds or removes resources automatically as demand changes.</p>
+      <p><b>Amazon EC2 (Elastic Compute Cloud)</b> is an IaaS service giving resizable virtual servers (instances) on demand. <b>Google App Engine</b> and <b>Microsoft Azure App Service</b> are PaaS services: developers deploy code and the platform manages the servers.</p>
 
-      <h4>2. Evolution</h4>
+      <h4>2. Labelled diagram</h4>
+<pre>
+  IaaS (Amazon EC2)                 PaaS (Google App Engine / Azure)
+  you manage: OS, runtime, app      you manage: code and data
+  +--------------------------+      +--------------------------+
+  | Instance from an AMI     |      | Application package      |
+  | Auto Scaling group       |      | Automatic scaling        |
+  +--------------------------+      +--------------------------+
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>EC2:</b> choose instance type (CPU, memory), attach storage, set security groups, scale with Auto Scaling, pay on-demand, reserved or spot.</li>
+        <li><b>App Engine:</b> deploy an app; the platform handles instances, load balancing and scaling; supports selected languages and runtimes.</li>
+        <li><b>Azure:</b> offers VMs (IaaS) and App Service (PaaS) with built-in scaling and integration with Microsoft tools.</li>
+      </ul>
+
+      <h4>4. Comparison table</h4>
       <table>
-        <tr><th>Stage</th><th>Model</th></tr>
-        <tr><td>1960s</td><td>Mainframes and time-sharing; idea of computing as a utility (John McCarthy)</td></tr>
-        <tr><td>1990s</td><td>Clusters and grid computing for shared scientific work</td></tr>
-        <tr><td>2000s</td><td>Utility computing from providers; virtualization</td></tr>
-        <tr><td>Today</td><td>Cloud: elastic, self-service, metered</td></tr>
+        <tr><th>Feature</th><th>Amazon EC2 (IaaS)</th><th>App Engine / Azure (PaaS)</th></tr>
+        <tr><td>What you manage</td><td>OS, runtime, app</td><td>App code and data</td></tr>
+        <tr><td>Control</td><td>High</td><td>Limited to platform choices</td></tr>
+        <tr><td>Scaling</td><td>Configured (Auto Scaling)</td><td>Automatic</td></tr>
+        <tr><td>Pricing</td><td>Per instance hour, reserved or spot</td><td>Per instance hour or request</td></tr>
       </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A start-up runs its API on EC2 behind a load balancer for full control, and its marketing site on App Engine so it needs no server management.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> EC2 gives full control; PaaS removes operational work.</li>
+        <li><b>Disadvantages:</b> EC2 needs admin skill; PaaS limits runtime choice and can cause lock-in.</li>
+        <li><b>Applications:</b> hosting and batch jobs (EC2); web apps and APIs (App Engine, Azure).</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>EC2 is the flexible base layer; App Engine and Azure App Service trade control for convenience. Choose by how much control the team wants to keep.</p>
+
+      <div class="pq"><b>Likely questions:</b> Short note on Amazon EC2. (Jun 2025 Q8 i). Explain PaaS platforms with examples. (Jun 2025 Q2b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Topic 8 · Utility Computing and Elastic Computing</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Utility computing</b> means computing is bought and sold like electricity: metered, pay per use, always available. <b>Elastic computing</b> means resources are added or removed automatically as demand changes.</p>
+
+      <h4>2. Evolution of utility computing</h4>
+<pre>
+  1961  John McCarthy proposes computing as a public utility
+  1960s-80s  Mainframes and time-sharing
+  1990s  Clusters and grid computing for shared scientific work
+  2000s  Utility computing from providers; virtualisation
+  Today  Cloud: elastic, self-service, metered
+</pre>
 
       <h4>3. Point-wise explanation</h4>
       <ul>
         <li><b>Metering:</b> usage is measured per hour, GB or request.</li>
         <li><b>Pay per use:</b> no capital purchase; bills follow consumption.</li>
-        <li><b>Elasticity:</b> policies add VMs when CPU rises and remove them when it falls.</li>
-        <li><b>Influence on cloud:</b> utility billing and elastic provisioning form the core of today's cloud business model.</li>
+        <li><b>Elasticity:</b> policies add VMs when load rises and remove them when it falls.</li>
+        <li><b>Influence on cloud:</b> utility billing and elastic provisioning form today's business model.</li>
       </ul>
 
-      <h4>4. Real-world example</h4>
-      <p><b>Auto-scaling web shop.</b> During a sale, servers scale from 2 to 20 instances. Afterward they scale back to 2, and the bill shows only the hours used.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> no waste, low upfront cost, handles peaks.</li>
-        <li><b>Disadvantages:</b> cost can grow unnoticed; needs good monitoring; scaling delay under sudden spikes.</li>
-        <li><b>Applications:</b> e-commerce, streaming, testing environments, seasonal workloads.</li>
-      </ul>
-
-      <h4>6. Conclusion</h4>
-      <p>Utility computing made IT a metered service; elastic computing made that service responsive.</p>
-
-      <div class="pq"><b>Likely questions:</b> (1) Discuss the evolution of utility computing and its influence on modern cloud. <span class="small">(Jun 2025 Q2a)</span></div>
-    </div>
-  </details>
-
-  <details class="topic">
-    <summary><span>1.6 Amazon EC2 and PaaS platforms (Google App Engine, Microsoft Azure)</span><span class="pri h">High</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Amazon EC2 (Elastic Compute Cloud)</b> is an IaaS service that gives resizable virtual servers (instances) on demand. <b>Google App Engine</b> and <b>Microsoft Azure App Service</b> are PaaS services where developers deploy code and the platform manages servers.</p>
-
-      <h4>2. Key features</h4>
+      <h4>4. Comparison table: utility vs elastic</h4>
       <table>
-        <tr><th>Feature</th><th>Amazon EC2 (IaaS)</th><th>App Engine / Azure (PaaS)</th></tr>
-        <tr><td>What you manage</td><td>OS, runtime, apps</td><td>Application code and data</td></tr>
-        <tr><td>Unit of deployment</td><td>Instance from an AMI image</td><td>Application package</td></tr>
-        <tr><td>Scaling</td><td>Auto Scaling groups</td><td>Automatic, built in</td></tr>
-        <tr><td>Pricing</td><td>On-demand, reserved, spot</td><td>Per instance hour or request</td></tr>
+        <tr><th>Basis</th><th>Utility computing</th><th>Elastic computing</th></tr>
+        <tr><td>Focus</td><td>How resources are paid for</td><td>How resources change with demand</td></tr>
+        <tr><td>Key idea</td><td>Metered billing</td><td>Automatic scale up and down</td></tr>
+        <tr><td>Trigger</td><td>Usage</td><td>Load and policy rules</td></tr>
       </table>
 
-      <h4>3. Real-world example</h4>
-      <p>A start-up runs its API on EC2 instances behind a load balancer for full control, and its marketing site on App Engine so it needs no server management.</p>
+      <h4>5. Real-world example</h4>
+      <p>During a sale, a web shop scales from 2 to 20 instances. Afterward it scales back to 2, and the bill shows only the hours used.</p>
 
-      <h4>4. Advantages, disadvantages and applications</h4>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> EC2 gives full control; App Engine removes server work.</li>
-        <li><b>Disadvantages:</b> EC2 needs admin skill; PaaS limits runtime choice and can lock you in.</li>
-        <li><b>Applications:</b> web hosting, mobile back ends, batch processing (EC2); web apps and APIs (PaaS).</li>
+        <li><b>Advantages:</b> no waste, low upfront cost, handles peaks.</li>
+        <li><b>Disadvantages:</b> costs can grow unnoticed; needs good monitoring; scaling lags sudden spikes.</li>
+        <li><b>Applications:</b> e-commerce, streaming, testing, seasonal workloads.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Short note on Amazon EC2. <span class="small">(Jun 2025 Q8 i)</span></div>
+      <h4>7. Conclusion</h4>
+      <p>Utility computing made IT a metered service; elastic computing made that service responsive. Together they underpin the cloud economy.</p>
+
+      <div class="pq"><b>Likely questions:</b> Discuss the evolution of utility computing and its influence on modern cloud computing. (Jun 2025 Q2a)</div>
     </div>
   </details>
 </section>
 
 <!-- ================= UNIT 2 ================= -->
 <section id="u2">
-  <h2>Unit II · Cloud services and design</h2>
-  <p class="small">Read the service models carefully; they appear in almost every paper.</p>
+  <h2>Unit II · Cloud Services, Design and Implementation</h2>
+  <p class="small">Topic by topic, RGPV 7-mark format.</p>
 
   <details class="topic" open>
-    <summary><span>2.1 Cloud service models: SaaS, PaaS, IaaS and their limitations</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 1 · Cloud Services: SaaS, PaaS, IaaS and Their Limitations</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>Cloud services are grouped into three service models by how much of the stack the provider manages. <b>IaaS</b> gives infrastructure (servers, storage, network). <b>PaaS</b> gives a platform to build and run apps. <b>SaaS</b> gives ready-made software over the internet.</p>
+      <p>NIST defines three <b>service models</b>. <b>IaaS</b> provides processing, storage and networks, on which the customer runs an OS and apps. <b>PaaS</b> provides a platform (runtime, tools, middleware) to deploy customer-built apps. <b>SaaS</b> provides a finished application that users access through a browser or API.</p>
 
       <h4>2. Labelled diagram: the stack</h4>
 <pre>
-           YOU MANAGE                        PROVIDER MANAGES
-  +--------------------------------------------------------+
-  | SaaS : application, data  -> provider manages all       |  e.g. Gmail
-  +--------------------------------------------------------+
-  | PaaS : your code, data    | runtime, middleware, OS     |  e.g. App Engine
-  +--------------------------------------------------------+
-  | IaaS : OS, apps, data     | VMs, storage, network       |  e.g. EC2
-  +--------------------------------------------------------+
-</pre>
-
-      <h4>3. Comparison table</h4>
-      <table>
-        <tr><th>Basis</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr>
-        <tr><td>Provides</td><td>VMs, storage, network</td><td>Dev tools, runtime, middleware</td><td>Complete applications</td></tr>
-        <tr><td>User manages</td><td>OS, middleware, apps, data</td><td>Apps and data</td><td>Settings only</td></tr>
-        <tr><td>Target user</td><td>System admins, IT teams</td><td>Developers</td><td>End users</td></tr>
-        <tr><td>Example</td><td>Amazon EC2, Azure VM</td><td>Google App Engine, Heroku</td><td>Gmail, Salesforce, Office 365</td></tr>
-      </table>
-
-      <h4>4. Limitations of each model</h4>
-      <ul>
-        <li><b>IaaS:</b> customer must patch the OS and secure apps; needs skilled admins.</li>
-        <li><b>PaaS:</b> limited choice of languages and runtimes; vendor lock-in; little control of the platform.</li>
-        <li><b>SaaS:</b> little customisation; data stored with the vendor; depends on internet; hard to move data out.</li>
-      </ul>
-
-      <h4>5. Real-world example</h4>
-      <p>A company runs its ERP on SaaS (no servers to manage), builds a custom reporting app on PaaS, and hosts a legacy database on IaaS because it needs full OS control.</p>
-
-      <h4>6. Conclusion</h4>
-      <p>The higher the service model, the less you manage and the less you control. Pick the lowest layer that still meets your need for control.</p>
-
-      <div class="pq"><b>Likely questions:</b> (1) Summarize the various cloud service models and discuss their limitations. <span class="small">(Dec 2025 Q2b)</span> (2) Explain PaaS: features and use cases. <span class="small">(Jun 2025 Q2b)</span></div>
-    </div>
-  </details>
-
-  <details class="topic" open>
-    <summary><span>2.2 Requirements for designing and deploying cloud services</span><span class="pri h">High</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>Designing a cloud service means deciding what it must do, how it will scale, how it stays secure, and how it is delivered and billed. Requirements are functional (what it does) and non-functional (how well it does it).</p>
-
-      <h4>2. Point-wise explanation</h4>
-      <ul>
-        <li><b>Business:</b> target users, cost limits, time to market.</li>
-        <li><b>Functional:</b> features, data flows, integration with other systems.</li>
-        <li><b>Scalability and elasticity:</b> handle peak and low loads automatically.</li>
-        <li><b>Availability:</b> redundancy across zones, backup, disaster recovery.</li>
-        <li><b>Security and privacy:</b> identity, encryption, network isolation, audit logs.</li>
-        <li><b>Interoperability:</b> open APIs (REST), SOA-based services, standard data formats.</li>
-        <li><b>SLA and monitoring:</b> measurable targets for uptime, latency and support.</li>
-      </ul>
-
-      <h4>3. Deployment steps</h4>
-<pre>
- Requirements -> Choose service model -> Choose deployment model
-     -> Design architecture -> Build and test -> Deploy -> Monitor and optimise
-</pre>
-
-      <h4>4. Real-world example</h4>
-      <p>A hospital booking app needs 99.9% uptime and strict privacy. The team picks PaaS for speed, deploys across two availability zones, encrypts patient data, and alerts when response time exceeds 2 seconds.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> clear design reduces rework; scalable and secure from day one.</li>
-        <li><b>Disadvantages:</b> requirement analysis takes time; future load is hard to predict.</li>
-      </ul>
-
-      <h4>6. Conclusion</h4>
-      <p>Good cloud design starts from requirements, not from the tool. Scalability, security, availability and SLA must be designed in before deployment.</p>
-
-      <div class="pq"><b>Likely questions:</b> (1) Discuss the requirements for designing and deploying cloud services. <span class="small">(Dec 2025 Q2a)</span></div>
-    </div>
-  </details>
-
-  <details class="topic">
-    <summary><span>2.3 Cloud design using SOA; conceptual cloud model and cloud stack</span><span class="pri h">High</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Service-Oriented Architecture (SOA)</b> builds applications from independent services that talk through standard interfaces. Cloud uses SOA so each service can be deployed, scaled and replaced on its own.</p>
-
-      <h4>2. Labelled diagram</h4>
-<pre>
-  +----------+   +----------+   +-----------+
-  | Login    |   | Payment  |   | Catalogue |   <- loosely coupled services
-  +----+-----+   +----+-----+   +-----+-----+
-       |              |               |
-  +----v--------------v---------------v-----+
-  |  Service bus / API gateway (WSDL, REST)  |
-  +------------------+----------------------+
-                     |
-  +------------------v----------------------+
-  |  Cloud infrastructure (IaaS / PaaS)      |
-  +------------------------------------------+
+           YOU MANAGE                         PROVIDER MANAGES
+  +---------------------------------------------------------+
+  | SaaS : application, data  --> provider manages all       |  e.g. Gmail
+  +---------------------------------------------------------+
+  | PaaS : your code, data    | runtime, middleware, OS      |  e.g. App Engine
+  +---------------------------------------------------------+
+  | IaaS : OS, apps, data     | VMs, storage, network        |  e.g. EC2
+  +---------------------------------------------------------+
 </pre>
 
       <h4>3. Point-wise explanation</h4>
       <ul>
-        <li><b>Services:</b> self-contained units with a defined contract.</li>
-        <li><b>Loose coupling:</b> services depend on interfaces, not on each other's internals.</li>
-        <li><b>Conceptual cloud model:</b> users, services, resources and providers connected by SLAs.</li>
-        <li><b>Cloud stack:</b> hardware, virtualization, OS, middleware, application, user interface.</li>
+        <li><b>IaaS:</b> virtual machines, block and object storage, virtual networks, load balancers; customer patches OS and secures apps.</li>
+        <li><b>PaaS:</b> build, test and deploy apps with managed runtimes, databases and scaling; customer manages code and data.</li>
+        <li><b>SaaS:</b> ready-to-use software (mail, CRM, office suites); customer only configures settings and manages users.</li>
       </ul>
 
-      <h4>4. Real-world example</h4>
-      <p>An online store exposes "Payment" as a service. The website, mobile app and partner sites all call the same payment API, and that service scales alone during sales.</p>
+      <h4>4. Comparison table</h4>
+      <table>
+        <tr><th>Basis</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr>
+        <tr><td>Provides</td><td>VMs, storage, network</td><td>Dev tools, runtime, middleware</td><td>Complete applications</td></tr>
+        <tr><td>Customer manages</td><td>OS, middleware, apps, data</td><td>Apps and data</td><td>Settings and users</td></tr>
+        <tr><td>Target user</td><td>System admins</td><td>Developers</td><td>End users</td></tr>
+        <tr><td>Example</td><td>Amazon EC2, Azure VM</td><td>Google App Engine, Heroku</td><td>Gmail, Salesforce, Office 365</td></tr>
+      </table>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>5. Limitations of each model</h4>
       <ul>
-        <li><b>Advantages:</b> reuse, independent scaling, easier updates.</li>
-        <li><b>Disadvantages:</b> many services to manage; network calls add latency.</li>
-        <li><b>Applications:</b> e-commerce, banking, enterprise integration.</li>
+        <li><b>IaaS:</b> the customer carries most security and maintenance work; needs skilled staff; costs can rise with idle VMs.</li>
+        <li><b>PaaS:</b> limited languages and runtimes; vendor lock-in; little control of the underlying platform.</li>
+        <li><b>SaaS:</b> little customisation; data stored with the vendor; needs internet; hard to export data.</li>
       </ul>
+
+      <h4>6. Real-world example</h4>
+      <p>A company runs its ERP on SaaS (no servers to manage), builds a custom reporting app on PaaS, and keeps a legacy database on IaaS because it needs full OS control.</p>
+
+      <h4>7. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> less management effort as you move up the stack; faster start.</li>
+        <li><b>Disadvantages:</b> less control as you move up; more lock-in.</li>
+        <li><b>Applications:</b> IaaS for hosting, PaaS for development, SaaS for mail and CRM.</li>
+      </ul>
+
+      <h4>8. Conclusion</h4>
+      <p>The higher the model, the less the customer manages and controls. Choose the lowest layer that still meets the need for control.</p>
+
+      <div class="pq"><b>Likely questions:</b> Summarize the various cloud service models and discuss their limitations. (Dec 2025 Q2b) · Explain PaaS: features and use cases. (Jun 2025 Q2b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>2.4 Computing on demand: architecture and working principle</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 2 · Requirements for Designing and Deploying Cloud Services</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Computing on demand</b> means resources are requested when needed and released when no longer needed. The user does not own the machine; it is provisioned in minutes through a portal or API.</p>
+      <p>Designing a cloud service means fixing what it must do and how well it must do it. The requirements cover functions, scale, availability, security, interoperability, SLA and cost.</p>
+
+      <h4>2. Labelled diagram: design to deployment</h4>
+<pre>
+  REQUIREMENTS --> SERVICE MODEL --> DEPLOYMENT MODEL --> ARCHITECTURE
+       --> BUILD AND TEST --> DEPLOY --> MONITOR AND OPTIMISE
+                                   (feedback to requirements)
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Business:</b> target users, budget, time to market.</li>
+        <li><b>Functional:</b> features, data flows, integration.</li>
+        <li><b>Scalability and elasticity:</b> handle peaks and quiet periods automatically.</li>
+        <li><b>Availability and disaster recovery:</b> redundancy across zones, backups, failover.</li>
+        <li><b>Security and privacy:</b> identity, encryption, network isolation, audit logs.</li>
+        <li><b>Interoperability:</b> open APIs, standard formats, avoid lock-in.</li>
+        <li><b>SLA and monitoring:</b> measurable uptime, latency and support targets.</li>
+      </ul>
+
+      <h4>4. Comparison table: requirement vs design decision</h4>
+      <table>
+        <tr><th>Requirement</th><th>Design decision</th></tr>
+        <tr><td>99.9% uptime</td><td>Two availability zones and a load balancer</td></tr>
+        <tr><td>Patient-data privacy</td><td>Encryption at rest and in transit; role-based access</td></tr>
+        <tr><td>Seasonal peaks</td><td>Auto-scaling policy</td></tr>
+        <tr><td>Avoid lock-in</td><td>Open APIs and containers</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A hospital booking app needs 99.9% uptime and strict privacy. The team uses PaaS for speed, deploys across two zones, encrypts records and alerts when response time exceeds two seconds.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> fewer redesigns, predictable cost, secure and scalable from the start.</li>
+        <li><b>Disadvantages:</b> analysis takes time; future load is hard to predict.</li>
+        <li><b>Applications:</b> every SaaS, PaaS or IaaS launch.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Good cloud design starts from requirements, not from the tool. Scale, security, availability and SLA must be designed in before deployment.</p>
+
+      <div class="pq"><b>Likely questions:</b> Discuss the requirements for designing and deploying cloud services. (Dec 2025 Q2a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Topic 3 · Cloud Design using SOA; Conceptual Cloud Model and Cloud Stack</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>SOA (Service-Oriented Architecture)</b> builds applications from reusable, loosely coupled services with standard interfaces. The <b>conceptual cloud model</b> shows users, services, resources and providers linked by SLAs. The <b>cloud stack</b> is the set of layers from hardware up to the user interface.</p>
 
       <h4>2. Labelled diagram</h4>
 <pre>
-  User request --> Self-service portal / API
+  USERS
+    |
+  SOA SERVICES:  [Login]   [Payment]   [Catalogue]     (loosely coupled)
+    |                 service bus / API gateway (REST, WSDL)
+  PLATFORM / APP LAYER (PaaS, middleware)
+    |
+  VIRTUALISATION (hypervisor, VMs)
+    |
+  HARDWARE (servers, storage, network)
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Services:</b> each has a contract and can be deployed, scaled and replaced alone.</li>
+        <li><b>Loose coupling:</b> services depend on interfaces, not each other's code.</li>
+        <li><b>Conceptual model:</b> consumers request services; providers offer them under SLAs; brokers match them.</li>
+        <li><b>Cloud stack:</b> hardware, virtualisation, OS, middleware, application, user interface.</li>
+      </ul>
+
+      <h4>4. Comparison table: SOA vs monolithic design</h4>
+      <table>
+        <tr><th>Basis</th><th>Monolithic</th><th>SOA on cloud</th></tr>
+        <tr><td>Structure</td><td>One large application</td><td>Independent services</td></tr>
+        <tr><td>Scaling</td><td>Whole app scales together</td><td>Each service scales alone</td></tr>
+        <tr><td>Change</td><td>Redeploy everything</td><td>Update one service</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>An online store exposes Payment as a service. The website, mobile app and partner sites all call the same payment API, and that service scales alone during sales.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> reuse, independent scaling, easier updates.</li>
+        <li><b>Disadvantages:</b> many services to manage; network latency.</li>
+        <li><b>Applications:</b> e-commerce, banking, enterprise integration.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>SOA gives the cloud its modularity; the conceptual model and stack explain how those modules are delivered to users.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain cloud design and implementation using SOA. Describe the conceptual cloud model and cloud stack with a diagram.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Topic 4 · Computing on Demand: Architecture and Working Principle</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Computing on demand</b> means resources are requested when needed and released when no longer needed. They are provisioned in minutes through a portal or API, and the user never owns the hardware.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  USER REQUEST --> SELF-SERVICE PORTAL / API
         |
-        v
-  Provisioning manager --> checks quota and policy
+  PROVISIONING MANAGER (checks quota and policy)
         |
-        v
-  Hypervisor creates VM --> attach storage and network
+  HYPERVISOR CREATES VM --> attach storage and network
         |
-        v
-  Service runs --> monitor usage --> release resources --> bill
+  SERVICE RUNS --> MONITOR USAGE --> RELEASE --> BILL
 </pre>
 
       <h4>3. Point-wise explanation: working principle</h4>
       <ul>
         <li><b>Request:</b> user asks for a server, storage or app.</li>
-        <li><b>Provision:</b> the manager allocates capacity from the shared pool.</li>
-        <li><b>Run:</b> VMs start; network and storage attach.</li>
+        <li><b>Provision:</b> capacity is allocated from the shared pool.</li>
+        <li><b>Run:</b> VMs start; storage and network attach.</li>
         <li><b>Meter:</b> usage is recorded for billing.</li>
-        <li><b>Release:</b> resources return to the pool when no longer needed.</li>
+        <li><b>Release:</b> resources return to the pool.</li>
       </ul>
 
-      <h4>4. Real-world examples</h4>
+      <h4>4. Comparison table: on demand vs buying hardware</h4>
+      <table>
+        <tr><th>Basis</th><th>Buy hardware</th><th>Computing on demand</th></tr>
+        <tr><td>Time to start</td><td>Weeks</td><td>Minutes</td></tr>
+        <tr><td>Idle cost</td><td>Paid anyway</td><td>Not paid when released</td></tr>
+        <tr><td>Peak handling</td><td>Must be bought for peak</td><td>Scales up and down</td></tr>
+      </table>
+
+      <h4>5. Real-world examples</h4>
       <p><b>Ticket booking on a festival day:</b> capacity jumps for a few hours and falls back afterward. <b>Developer testing:</b> a test server is created for a day and then deleted.</p>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> no waste; quick start; pay only for use.</li>
-        <li><b>Disadvantages:</b> dependence on provider; cost control needed; security depends on configuration.</li>
+        <li><b>Advantages:</b> no waste, quick start, pay only for use.</li>
+        <li><b>Disadvantages:</b> provider dependence; cost control needed; security depends on configuration.</li>
         <li><b>Applications:</b> testing, batch jobs, peak websites, research experiments.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Describe the architecture and working principle of on-demand computing with real-time examples. <span class="small">(Dec 2025 Q3a)</span></div>
+      <h4>7. Conclusion</h4>
+      <p>Computing on demand turns capacity planning into a runtime decision and is the practical way elasticity and utility billing reach the user.</p>
+
+      <div class="pq"><b>Likely questions:</b> Describe the architecture and working principle of on-demand computing with real-time examples. (Dec 2025 Q3a)</div>
     </div>
   </details>
 
   <details class="topic" open>
-    <summary><span>2.5 Virtual desktop infrastructure (VDI) vs traditional desktop computing</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 5 · Virtual Desktop Infrastructure (VDI) vs Traditional Desktop Computing</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Virtual Desktop Infrastructure (VDI)</b> runs desktop operating systems as virtual machines in a data centre or cloud. Users connect from thin clients, laptops or tablets and see the desktop remotely. In <b>traditional desktop computing</b>, the OS, applications and data live on the user's own PC.</p>
+      <p><b>VDI</b> runs desktop operating systems as virtual machines in a data centre or cloud. Users connect from thin clients, laptops or tablets and see the desktop remotely. In <b>traditional desktop computing</b> the OS, apps and data live on the user's own PC.</p>
 
       <h4>2. Labelled diagram</h4>
 <pre>
-  TRADITIONAL                              VDI
-  +-----------+                  +--------+        +-----------------------+
-  | PC        |  OS, apps, data  | Thin   | screen | Data centre           |
-  | OS + apps |  all local       | client | ─────> | VM1  VM2  VM3 ...      |
-  | data      |                  +--------+  only  | (OS, apps, data here)  |
-  +-----------+                                    +-----------------------+
+  TRADITIONAL                                   VDI
+  +-----------+                 +---------+     +------------------------+
+  | PC        |  OS, apps,      | Thin    |     | Data centre             |
+  | OS + apps |  data all local | client  |---->| VM1  VM2  VM3 ...        |
+  | data      |                 +---------+ screen only (OS, apps, data stay) |
+  +-----------+                                 +------------------------+
 </pre>
 
-      <h4>3. Comparison table</h4>
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>Where it runs:</b> traditional on the PC; VDI in a VM on a server.</li>
+        <li><b>Where data lives:</b> local disk versus the data centre.</li>
+        <li><b>Management:</b> per machine versus central, image-based.</li>
+        <li><b>Security:</b> data can be lost with a device; in VDI it stays in the data centre.</li>
+        <li><b>Access:</b> traditional works offline; VDI needs a network but works from any device.</li>
+      </ul>
+
+      <h4>4. Comparison table</h4>
       <table>
         <tr><th>Basis</th><th>Traditional desktop</th><th>VDI</th></tr>
-        <tr><td>Where OS and apps run</td><td>On the local PC</td><td>In a VM on a server</td></tr>
-        <tr><td>Where data lives</td><td>Local disk</td><td>Data centre (central)</td></tr>
-        <tr><td>Management</td><td>Per machine, by IT visits</td><td>Central, image-based</td></tr>
-        <tr><td>Security</td><td>Data can be lost with the device</td><td>Data stays in the data centre</td></tr>
-        <tr><td>Hardware needs</td><td>Powerful PC per user</td><td>Cheap thin clients; strong servers</td></tr>
-        <tr><td>Mobility</td><td>Works offline; tied to device</td><td>Any device; needs network</td></tr>
-        <tr><td>Cost</td><td>High per-user hardware</td><td>Lower device cost; higher server cost</td></tr>
+        <tr><td>Where OS and apps run</td><td>Local PC</td><td>VM on a server</td></tr>
+        <tr><td>Where data lives</td><td>Local disk</td><td>Data centre</td></tr>
+        <tr><td>Management</td><td>Per machine</td><td>Central, image-based</td></tr>
+        <tr><td>Security</td><td>Lower</td><td>Higher, central control</td></tr>
+        <tr><td>Hardware</td><td>Powerful PC per user</td><td>Thin clients, strong servers</td></tr>
+        <tr><td>Mobility</td><td>Tied to device</td><td>Any device, needs network</td></tr>
+        <tr><td>Cost</td><td>High per-user hardware</td><td>Lower device cost, higher server cost</td></tr>
       </table>
 
-      <h4>4. Real-world example</h4>
+      <h4>5. Real-world example</h4>
       <p>A call centre uses VDI with 500 thin clients. Agents log in from any seat, their desktop follows them, and IT patches one master image instead of 500 PCs.</p>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>Advantages:</b> central control, better data security, easy patching, low-cost endpoints.</li>
+        <li><b>Advantages:</b> central control, data security, easy patching, low-cost endpoints.</li>
         <li><b>Disadvantages:</b> needs a reliable network; high server and licence cost; graphics-heavy work can lag.</li>
         <li><b>Applications:</b> banks, call centres, universities, government offices, BYOD work.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Explain VDI; how does it differ from traditional desktop computing? <span class="small">(Dec 2025 Q3b)</span> (2) Differentiate VDI and traditional desktop computing. <span class="small">(Jun 2025 Q3a)</span> (3) Short note on VDI. <span class="small">(Dec 2025 Q8 a)</span></div>
+      <h4>7. Conclusion</h4>
+      <p>VDI moves the desktop from the device into the data centre, trading local power for central control, security and easy management.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain VDI; how does it differ from traditional desktop computing? (Dec 2025 Q3b) · Differentiate VDI and traditional desktop computing. (Jun 2025 Q3a) · Short note on VDI. (Dec 2025 Q8a)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>2.6 Information life cycle management and cloud analytics</span><span class="pri h">High</span></summary>
+    <summary><span>Topic 6 · Information Life Cycle Management and Cloud Analytics</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Information Life Cycle Management (ILM)</b> is the policy-driven handling of data from creation to deletion. <b>Cloud analytics</b> is analysing data with cloud storage and elastic compute, offered as a service.</p>
+      <p><b>Information Life Cycle Management (ILM)</b> is the policy-driven handling of data from creation to deletion. <b>Cloud analytics</b> analyses data with cloud storage and elastic compute, offered as a service.</p>
 
       <h4>2. Labelled diagram: ILM stages</h4>
 <pre>
   CREATE --> STORE (hot) --> USE / ANALYSE --> ARCHIVE (cold) --> DELETE
-     ^                                                            |
-     +------------- policy: retention, security, cost ------------+
+     ^                                                             |
+     +----------- policy: retention, security, cost ---------------+
 </pre>
 
-      <h4>3. Cloud analytics vs traditional analytics</h4>
+      <h4>3. Comparison table: traditional vs cloud analytics</h4>
       <table>
         <tr><th>Basis</th><th>Traditional analytics</th><th>Cloud analytics</th></tr>
-        <tr><td>Infrastructure</td><td>On-premise, fixed capacity</td><td>Provider-hosted, elastic</td></tr>
-        <tr><td>Cost</td><td>High upfront licences and hardware</td><td>Pay per use</td></tr>
-        <tr><td>Data location</td><td>Local warehouse</td><td>Cloud storage; data may need moving in</td></tr>
-        <tr><td>Scaling</td><td>Buy more hardware</td><td>Add nodes on demand</td></tr>
-        <tr><td>Speed to start</td><td>Weeks to months</td><td>Minutes to hours</td></tr>
+        <tr><td>Infrastructure</td><td>On-premise, fixed</td><td>Provider-hosted, elastic</td></tr>
+        <tr><td>Cost</td><td>High upfront</td><td>Pay per use</td></tr>
+        <tr><td>Data location</td><td>Local warehouse</td><td>Cloud storage; data may need moving</td></tr>
+        <tr><td>Scaling</td><td>Buy hardware</td><td>Add nodes on demand</td></tr>
+        <tr><td>Time to start</td><td>Weeks to months</td><td>Minutes to hours</td></tr>
       </table>
 
-      <h4>4. Real-world example</h4>
-      <p>A retailer stores sales logs in cloud object storage, runs a Spark cluster for a few hours each night, and archives older logs to cheaper storage.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>4. Point-wise explanation: how cloud analytics works</h4>
       <ul>
-        <li><b>Advantages:</b> low cost, scalable, less admin work, cheaper archive tiers.</li>
-        <li><b>Disadvantages:</b> data transfer cost and time; compliance and privacy issues.</li>
+        <li>Data is ingested into cloud object storage.</li>
+        <li>An elastic cluster (for example Spark) runs queries for the hours needed.</li>
+        <li>Results go to dashboards; older data moves to cheaper archive tiers.</li>
+      </ul>
+
+      <h4>5. Real-world example</h4>
+      <p>A retailer stores sales logs in cloud storage, runs a Spark cluster each night, and archives old logs to cheaper storage.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> low cost, scalable, less admin, cheap archive tiers.</li>
+        <li><b>Disadvantages:</b> transfer cost and time; compliance and privacy issues.</li>
         <li><b>Applications:</b> marketing analytics, fraud detection, IoT data, log analysis.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Explain how cloud analytics works and how it differs from traditional analytics. <span class="small">(Jun 2025 Q3b)</span></div>
+      <h4>7. Conclusion</h4>
+      <p>ILM keeps data cheap and compliant over its life; cloud analytics makes large-scale analysis affordable by renting compute only when needed.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain how cloud analytics works and how it differs from traditional analytics. (Jun 2025 Q3b)</div>
     </div>
   </details>
 </section>
 
 <!-- ================= UNIT 3 ================= -->
 <section id="u3">
-  <h2>Unit III · Virtualization</h2>
-  <p class="small">Virtualization is the base of the whole course. Learn the hypervisor diagram and the SAN vs NAS table well.</p>
+  <h2>Unit III · Virtualization Technology</h2>
+  <p class="small">Topic by topic, RGPV 7-mark format.</p>
 
   <details class="topic" open>
-    <summary><span>3.1 Virtual technology: definition, working principle and importance</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 1 · Virtual Technology: Definition, Working Principle and Importance</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Virtualization</b> creates a logical (virtual) version of a physical resource such as a server, storage device, network or desktop. One physical machine can run many isolated virtual machines (VMs), each with its own OS.</p>
+      <p><b>Virtualization</b> creates a logical version of a physical resource (server, storage, network or desktop). One physical machine runs many isolated virtual machines (VMs), each with its own OS.</p>
 
       <h4>2. Labelled diagram</h4>
 <pre>
   +-----+ +-----+ +-----+
-  | VM1 | | VM2 | | VM3 |     each VM: its own OS + apps
+  | VM1 | | VM2 | | VM3 |     each VM: own OS + apps
   +--+--+ +--+--+ +--+--+
      +-------+-------+
              |
   +----------v-----------+
-  |      HYPERVISOR       |    splits CPU, memory, I/O
+  |     HYPERVISOR         |    splits CPU, memory, I/O
   +----------+-----------+
              |
   +----------v-----------+
-  |   PHYSICAL HARDWARE   |
-  +-----------------------+
+  |   PHYSICAL HARDWARE    |
+  +------------------------+
 </pre>
 
       <h4>3. Point-wise explanation: working principle</h4>
       <ul>
         <li><b>Abstraction:</b> the hypervisor presents virtual CPU, memory, disk and NIC to each VM.</li>
-        <li><b>Isolation:</b> a VM cannot directly touch another VM's memory or files.</li>
-        <li><b>Mapping:</b> virtual resources are mapped to physical resources as needed.</li>
+        <li><b>Isolation:</b> a VM cannot touch another VM's memory or files directly.</li>
+        <li><b>Mapping:</b> virtual resources map to physical ones on demand.</li>
         <li><b>Encapsulation:</b> a VM is a set of files, so it can be copied, moved or snapshotted.</li>
       </ul>
 
-      <h4>4. Benefits and importance in modern cloud</h4>
-      <ul>
-        <li><b>Consolidation:</b> fewer servers; lower power and space cost.</li>
-        <li><b>Flexibility:</b> create or move VMs in minutes; live migration.</li>
-        <li><b>Isolation and security:</b> faults and attacks stay inside one VM.</li>
-        <li><b>Multi-tenancy:</b> providers share one host among many customers.</li>
-        <li><b>Disaster recovery:</b> VM images can be backed up and restarted elsewhere.</li>
-      </ul>
+      <h4>4. Comparison table: before and after virtualization</h4>
+      <table>
+        <tr><th>Basis</th><th>Physical servers</th><th>Virtualized</th></tr>
+        <tr><td>Utilisation</td><td>Often 10 to 15%</td><td>Much higher through consolidation</td></tr>
+        <tr><td>Provisioning</td><td>Days or weeks</td><td>Minutes</td></tr>
+        <tr><td>Recovery</td><td>Rebuild the server</td><td>Restore or restart a VM</td></tr>
+      </table>
 
       <h4>5. Real-world example</h4>
       <p>A data centre runs 40 services on 6 physical servers. When one server needs maintenance, its VMs are live-migrated to another host with no user-visible downtime.</p>
@@ -717,38 +970,40 @@
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
         <li><b>Advantages:</b> cost savings, agility, isolation, easy backup.</li>
-        <li><b>Disadvantages:</b> virtualization overhead; hypervisor is a single point of attack; VM sprawl.</li>
+        <li><b>Disadvantages:</b> overhead; the hypervisor is a single point of attack; VM sprawl.</li>
         <li><b>Applications:</b> cloud servers, test labs, desktop delivery, legacy app support.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Define virtual technology; explain its working principle and importance in modern cloud computing. <span class="small">(Dec 2025 Q4b)</span></div>
+      <h4>7. Conclusion</h4>
+      <p>Virtualization turns fixed hardware into a pool of flexible resources; without it elastic cloud computing would not be economical.</p>
+
+      <div class="pq"><b>Likely questions:</b> Define virtual technology; explain its working principle and importance in modern cloud computing. (Dec 2025 Q4b)</div>
     </div>
   </details>
 
   <details class="topic" open>
-    <summary><span>3.2 Hardware virtual machine (HVM) and study of hypervisor</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 2 · Hardware Virtual Machine (HVM) and Study of Hypervisor</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>A <b>hardware virtual machine (HVM)</b> is a VM that runs an unmodified guest OS, with the CPU's built-in virtualization support (Intel VT-x, AMD-V) doing most of the work. A <b>hypervisor (Virtual Machine Monitor)</b> is the software that creates and manages HVMs.</p>
+      <p>A <b>hardware virtual machine (HVM)</b> runs an unmodified guest OS, with CPU virtualization support (Intel VT-x, AMD-V) doing much of the work. A <b>hypervisor</b> (virtual machine monitor) creates and manages HVMs.</p>
 
       <h4>2. Labelled diagram: hypervisor types</h4>
 <pre>
-  TYPE 1 (bare-metal)                  TYPE 2 (hosted)
-  +----+ +----+                        +----+ +----+
-  | VM | | VM |                        | VM | | VM |
-  +--+-+ +--+-+                        +--+-+ +--+-+
-     +--------+                           +---+----+
-  +--v--------v--+                     +--v--------v--+
-  | HYPERVISOR   |                     | HYPERVISOR    |
-  | (Xen, ESXi,  |                     +------+--------+
-  |  KVM)        |                            |
-  +------+-------+                     +------v--------+
-         |                             | HOST OS        |
-  +------v-------+                     +------+---------+
-  |  HARDWARE    |                            |
-  +--------------+                     +------v---------+
-                                       |  HARDWARE       |
-                                       +-----------------+
+  TYPE 1 (bare-metal)                    TYPE 2 (hosted)
+  +----+ +----+                          +----+ +----+
+  | VM | | VM |                          | VM | | VM |
+  +--+-+ +--+-+                          +--+-+ +--+-+
+     +------v--------+                     +------v--------+
+     | HYPERVISOR      |  Xen, ESXi, KVM     | HYPERVISOR      |
+     +------+---------+                     +------+---------+
+            |                                      |
+     +------v---------+                     +------v---------+
+     | HARDWARE        |                     | HOST OS          |
+     +-----------------+                     +------+-----------+
+                                                   |
+                                            +------v-----------+
+                                            | HARDWARE           |
+                                            +--------------------+
 </pre>
 
       <h4>3. Point-wise explanation: HVM characteristics</h4>
@@ -759,51 +1014,154 @@
         <li><b>Compatibility:</b> Windows, Linux and others run unchanged.</li>
       </ul>
 
-      <h4>4. Study of hypervisor</h4>
+      <h4>4. Comparison table: hypervisor types</h4>
       <table>
         <tr><th>Basis</th><th>Type 1 (bare-metal)</th><th>Type 2 (hosted)</th></tr>
-        <tr><td>Runs on</td><td>Directly on hardware</td><td>On a host OS</td></tr>
-        <tr><td>Performance</td><td>Higher</td><td>Lower (extra layer)</td></tr>
+        <tr><td>Runs on</td><td>Hardware directly</td><td>A host OS</td></tr>
+        <tr><td>Performance</td><td>Higher</td><td>Lower</td></tr>
         <tr><td>Security</td><td>Smaller attack surface</td><td>Host OS adds risk</td></tr>
-        <tr><td>Use</td><td>Cloud and data centre servers</td><td>Developer laptops, testing</td></tr>
+        <tr><td>Use</td><td>Cloud and data-centre servers</td><td>Laptops, testing</td></tr>
         <tr><td>Examples</td><td>VMware ESXi, Xen, KVM, Hyper-V</td><td>VirtualBox, VMware Workstation</td></tr>
       </table>
 
       <h4>5. Real-world example</h4>
-      <p>An IT team runs KVM (Type 1) on production servers for web VMs, and uses VirtualBox (Type 2) on developer laptops to test the same OS images.</p>
+      <p>An IT team runs KVM (Type 1) on production servers, and uses VirtualBox (Type 2) on developer laptops to test the same OS images.</p>
 
       <h4>6. Advantages, disadvantages and applications</h4>
       <ul>
         <li><b>Advantages:</b> near-native speed (Type 1), unmodified guests, strong isolation.</li>
-        <li><b>Disadvantages:</b> hypervisor bugs affect all VMs; resource overhead.</li>
-        <li><b>Applications:</b> cloud IaaS, server consolidation, dev/test, desktop virtualization.</li>
+        <li><b>Disadvantages:</b> hypervisor bugs affect all VMs; overhead.</li>
+        <li><b>Applications:</b> cloud IaaS, consolidation, dev and test, desktop virtualization.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Define Hardware Virtual Machine (HVM) and explain its basic characteristics. <span class="small">(Jun 2025 Q4a)</span> (2) Short note on hypervisor. <span class="small">(Dec 2025 Q8 b)</span></div>
+      <h4>7. Conclusion</h4>
+      <p>HVMs make full virtualization practical. The hypervisor is the most critical layer of the cloud, so its type and security decide platform speed and safety.</p>
+
+      <div class="pq"><b>Likely questions:</b> Define Hardware Virtual Machine (HVM) and explain its basic characteristics. (Jun 2025 Q4a) · Short note on hypervisor. (Dec 2025 Q8b)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Topic 3 · Logical Partitioning (LPAR) and Sensor Virtualization</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>LPAR (logical partitioning)</b> divides one physical server into separate logical partitions, each with its own OS and dedicated or shared resources. <b>Sensor virtualization</b> presents many physical sensors as one or more virtual sensors, so applications can use them without knowing the hardware.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  PHYSICAL SERVER (CPU, memory, I/O)
+  +------------+------------+------------+
+  | LPAR 1     | LPAR 2     | LPAR 3     |   each partition: own OS
+  | OS A       | OS B       | OS C       |   resources assigned
+  +------------+------------+------------+
+  POWER/firmware hypervisor allocates resources
+
+  SENSORS:  temp-1  temp-2  temp-3 --> VIRTUAL SENSOR "room temperature"
+</pre>
+
+      <h4>3. Point-wise explanation</h4>
+      <ul>
+        <li><b>LPAR:</b> partitions can be resized, and some platforms allow dynamic changes without restart.</li>
+        <li><b>Isolation:</b> a fault in one partition does not stop the others.</li>
+        <li><b>Sensor virtualization:</b> readings from many devices are aggregated, filtered and exposed as a single service.</li>
+      </ul>
+
+      <h4>4. Comparison table: LPAR vs full VM</h4>
+      <table>
+        <tr><th>Basis</th><th>LPAR</th><th>VM on hypervisor</th></tr>
+        <tr><td>Created by</td><td>Server firmware or partitioning system</td><td>Hypervisor software</td></tr>
+        <tr><td>Resource unit</td><td>Physical CPUs and memory portions</td><td>Virtual CPUs and memory</td></tr>
+        <tr><td>Common in</td><td>Enterprise mainframes and Unix servers</td><td>x86 cloud servers</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>A bank splits one large server into a test partition and a production partition, so a test crash cannot affect live transactions. A smart-building service exposes a single "occupancy" virtual sensor built from many motion sensors.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> isolation, better hardware use, flexible resource allocation.</li>
+        <li><b>Disadvantages:</b> hardware-specific tools; sensor data can be noisy and needs cleaning.</li>
+        <li><b>Applications:</b> enterprise servers, IoT and smart-city monitoring.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>LPAR and sensor virtualization apply the same idea as VMs: many physical resources presented as flexible, isolated logical resources.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain logical partitioning (LPAR) and sensor virtualization with examples.</div>
     </div>
   </details>
 
   <details class="topic" open>
-    <summary><span>3.3 SAN vs NAS in cloud storage (performance, scalability, security)</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 4 · Storage Virtualization: Architecture and Components</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Storage Area Network (SAN)</b> is a dedicated high-speed network that gives servers block-level access to storage (over Fibre Channel or iSCSI). <b>Network Attached Storage (NAS)</b> is a file server on the ordinary LAN that serves files over NFS or SMB.</p>
+      <p><b>Storage virtualization</b> pools physical storage from many devices and presents it as one logical resource. Users and VMs see virtual volumes; the system maps them to physical disks.</p>
+
+      <h4>2. Labelled diagram (neat sketch)</h4>
+<pre>
+  +--------------------------------------------------+
+  | APPLICATIONS / VMs / USERS                        |
+  +------------------------+-------------------------+
+                           |  virtual volumes (LUN)
+  +------------------------v-------------------------+
+  | VIRTUALISATION LAYER                              |
+  | mapping table | snapshots | thin provisioning     |
+  | replication   | migration | caching                |
+  +-----------+------------------------+--------------+
+              |                        |
+  +-----------v-----+        +---------v--------+
+  | Disk array A    |        | Disk array B      |   physical devices
+  +-----------------+        +-------------------+
+</pre>
+
+      <h4>3. Point-wise explanation: components</h4>
+      <ul>
+        <li><b>Physical storage:</b> disks, arrays and tapes from many vendors.</li>
+        <li><b>Virtualization layer:</b> maps logical to physical blocks; can sit in the host, the network fabric or the array.</li>
+        <li><b>Management:</b> provisioning, policies, monitoring.</li>
+        <li><b>Services:</b> thin provisioning, snapshots, replication, tiering, backup.</li>
+        <li><b>Access interface:</b> block (SAN) or file (NAS) to clients.</li>
+      </ul>
+
+      <h4>4. Comparison table: with and without storage virtualization</h4>
+      <table>
+        <tr><th>Basis</th><th>Without</th><th>With</th></tr>
+        <tr><td>View</td><td>Many separate disks</td><td>One pool of virtual volumes</td></tr>
+        <tr><td>Moving data</td><td>Downtime</td><td>Online migration</td></tr>
+        <tr><td>Utilisation</td><td>Uneven</td><td>Improved by thin provisioning</td></tr>
+      </table>
+
+      <h4>5. Real-world example</h4>
+      <p>An admin adds a new disk array and moves a VM's virtual disk onto it with no downtime, because the VM only knows its logical volume.</p>
+
+      <h4>6. Advantages, disadvantages and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> better utilisation, online migration, simpler management.</li>
+        <li><b>Disadvantages:</b> the virtualization layer can become a bottleneck or single point of failure.</li>
+        <li><b>Applications:</b> data centres, cloud storage, backup and disaster recovery.</li>
+      </ul>
+
+      <h4>7. Conclusion</h4>
+      <p>Storage virtualization lets the cloud change physical disks without changing what users see.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain the architecture and components of storage virtualization systems with a neat sketch. (Dec 2025 Q5a)</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>Topic 5 · SAN vs NAS in Cloud Storage (Performance, Scalability, Security)</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>SAN (Storage Area Network)</b> is a dedicated high-speed network giving servers block-level access to storage (Fibre Channel or iSCSI). <b>NAS (Network Attached Storage)</b> is a file server on the ordinary LAN that serves files over NFS or SMB.</p>
 
       <h4>2. Labelled diagram</h4>
 <pre>
   SAN (block level)                         NAS (file level)
-  +------+ +------+                          +------+ +------+
-  |Server| |Server|                          |Client| |Client|
-  +--+---+ +--+---+                          +--+---+ +--+---+
-     |  Fibre Channel / iSCSI                   |  Ethernet LAN (NFS / SMB)
-  +--v-------v--+                          +----v-------v----+
-  |  SAN switch  |                          |   NAS device     |
-  +------+-------+                          |  (file system)   |
-         |                                  +--------+---------+
-  +------v-------+                                   |
-  |  Disk array  |                          +--------v---------+
-  +--------------+                          |      Disks        |
-                                            +------------------+
+  Servers --> FC / iSCSI --> SAN switch     Clients --> Ethernet LAN (NFS/SMB)
+                  |                                  |
+            Disk array                          NAS device (file system)
+                                                     |
+                                                  Disks
 </pre>
 
       <h4>3. Comparison table</h4>
@@ -813,99 +1171,77 @@
         <tr><td>Network</td><td>Dedicated FC or iSCSI</td><td>Shared Ethernet LAN</td></tr>
         <tr><td>Performance</td><td>High; good for databases and VMs</td><td>Moderate; good for file sharing</td></tr>
         <tr><td>Scalability</td><td>Add disks and switch ports; complex</td><td>Add NAS units; simpler</td></tr>
-        <tr><td>Security</td><td>Zoning and LUN masking; isolated network</td><td>File permissions, ACLs; exposed on LAN</td></tr>
+        <tr><td>Security</td><td>Zoning and LUN masking; isolated network</td><td>File permissions and ACLs; exposed on LAN</td></tr>
         <tr><td>Cost</td><td>High</td><td>Lower</td></tr>
-        <tr><td>Typical use</td><td>Databases, VM datastores, ERP</td><td>Documents, media, backups, home dirs</td></tr>
+        <tr><td>Typical use</td><td>Databases, VM datastores</td><td>Documents, media, backups</td></tr>
       </table>
 
       <h4>4. Real-world example</h4>
-      <p>A cloud provider puts VM disks and the order database on a SAN for speed and isolation, and keeps shared project files and media on a NAS that developers mount from any machine.</p>
+      <p>A cloud provider puts VM disks and the order database on a SAN for speed and isolation, and keeps shared project files on a NAS that developers mount from any machine.</p>
 
       <h4>5. Advantages, disadvantages and applications</h4>
       <ul>
-        <li><b>SAN advantages:</b> high speed, low latency, strong isolation. <b>Disadvantages:</b> cost, complexity, specialist skill.</li>
-        <li><b>NAS advantages:</b> easy to set up, cheap, shared access. <b>Disadvantages:</b> slower for databases; LAN traffic competes with users.</li>
+        <li><b>SAN advantages:</b> speed, low latency, strong isolation. <b>Disadvantages:</b> cost, complexity.</li>
+        <li><b>NAS advantages:</b> easy setup, cheap, shared access. <b>Disadvantages:</b> slower for databases; LAN traffic.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Compare and contrast SAN and NAS in terms of performance, scalability and security. <span class="small">(Jun 2025 Q4b)</span></div>
+      <h4>6. Conclusion</h4>
+      <p>SAN suits performance-critical block workloads; NAS suits simple shared files. Clouds often use both.</p>
+
+      <div class="pq"><b>Likely questions:</b> Compare and contrast SAN and NAS in terms of performance, scalability and security. (Jun 2025 Q4b)</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>3.4 Storage virtualization: architecture and components</span><span class="pri vh">Very High</span></summary>
+    <summary><span>Topic 6 · Cloud Server Virtualization and the Virtualized Data Centre</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Storage virtualization</b> pools physical storage from many devices and presents it as one logical resource. Users and VMs see virtual volumes; the system maps them to physical disks behind the scenes.</p>
+      <p><b>Cloud server virtualization</b> runs many VMs on pooled servers. A <b>virtualized data centre</b> runs most servers, storage and networks as software-managed virtual resources.</p>
 
-      <h4>2. Labelled diagram</h4>
-<pre>
-  +--------------------------------------------------+
-  |  Applications / VMs / users                        |
-  +-----------------------+--------------------------+
-                          |   virtual volumes (LUN)
-  +-----------------------v--------------------------+
-  |  VIRTUALIZATION LAYER                             |
-  |  mapping table | snapshots | thin provisioning    |
-  |  replication   | migration | cache                 |
-  +-----------+-------------------------+------------+
-              |                         |
-  +-----------v-----+        +----------v-------+
-  | Disk array A    |        | Disk array B     |   <- physical devices
-  +-----------------+        +------------------+
-</pre>
-
-      <h4>3. Components</h4>
-      <ul>
-        <li><b>Physical storage:</b> disks, arrays and tapes from many vendors.</li>
-        <li><b>Virtualization layer:</b> maps logical to physical blocks (in the host, the fabric or the array).</li>
-        <li><b>Management:</b> provisioning, policies, monitoring.</li>
-        <li><b>Services:</b> thin provisioning, snapshots, replication, tiering, backup.</li>
-        <li><b>Access interface:</b> block (SAN) or file (NAS) to clients.</li>
-      </ul>
-
-      <h4>4. Real-world example</h4>
-      <p>An admin adds a new disk array and moves a VM's virtual disk onto it with no downtime, because the VM only knows its logical volume.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> better utilisation, online migration, simpler management.</li>
-        <li><b>Disadvantages:</b> the virtualization layer can become a bottleneck or single point of failure.</li>
-        <li><b>Applications:</b> data centres, cloud storage, backup and disaster recovery.</li>
-      </ul>
-
-      <div class="pq"><b>Likely questions:</b> (1) Explain the architecture and components of storage virtualization systems with a neat sketch. <span class="small">(Dec 2025 Q5a)</span></div>
-    </div>
-  </details>
-
-  <details class="topic">
-    <summary><span>3.5 Activities of a virtualized data center</span><span class="pri h">High</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>A <b>virtualized data centre</b> runs most servers, storage and networks as virtual resources managed through software. Physical hardware is pooled and allocated as needed.</p>
-
-      <h4>2. Activities performed</h4>
+      <h4>2. Activities performed in a virtualized data centre</h4>
       <ul>
         <li><b>Server consolidation:</b> many VMs on fewer hosts.</li>
         <li><b>Provisioning:</b> create VMs, storage and networks from templates.</li>
-        <li><b>Live migration and load balancing:</b> move running VMs to balance load or evacuate a host.</li>
+        <li><b>Live migration and load balancing:</b> move running VMs to balance load or free a host.</li>
         <li><b>Resource management:</b> set CPU, memory and I/O shares per VM or tenant.</li>
-        <li><b>High availability and DR:</b> restart VMs on another host after a failure; replicate to a second site.</li>
+        <li><b>High availability and DR:</b> restart VMs on another host; replicate to a second site.</li>
         <li><b>Network virtualization:</b> virtual switches, VLANs and firewalls per tenant.</li>
         <li><b>Monitoring and automation:</b> alerts, capacity planning, scripted workflows.</li>
-        <li><b>Backup and snapshots:</b> point-in-time recovery of VMs.</li>
+        <li><b>Backup and snapshots:</b> point-in-time recovery.</li>
       </ul>
 
-      <h4>3. Real-world example</h4>
-      <p>When a host's disk starts failing, monitoring alerts the admin, the VMs are live-migrated to a healthy host, and the failed host is repaired without service loss.</p>
+<pre>
+  USERS / SERVICES
+        |
+  VIRTUALISED DATA CENTRE MANAGEMENT (provisioning, scheduling, monitoring)
+        |
+  VMs  |  VIRTUAL STORAGE  |  VIRTUAL NETWORKS
+        |
+  PHYSICAL SERVERS, STORAGE, NETWORK
+</pre>
 
-      <h4>4. Advantages, disadvantages and applications</h4>
+      <h4>3. Comparison table: physical vs virtualized data centre</h4>
+      <table>
+        <tr><th>Basis</th><th>Physical</th><th>Virtualized</th></tr>
+        <tr><td>Server use</td><td>Low</td><td>High</td></tr>
+        <tr><td>Recovery from host failure</td><td>Hours or days</td><td>Minutes (VM restart)</td></tr>
+        <tr><td>Space and power</td><td>High</td><td>Lower</td></tr>
+      </table>
+
+      <h4>4. Real-world example</h4>
+      <p>When a host's disk starts failing, monitoring alerts the admin; the VMs are live-migrated to a healthy host and the failed host is repaired without service loss.</p>
+
+      <h4>5. Advantages, disadvantages and applications</h4>
       <ul>
         <li><b>Advantages:</b> lower cost, faster provisioning, better uptime, easier recovery.</li>
         <li><b>Disadvantages:</b> needs skilled staff; a central platform failure affects many services.</li>
         <li><b>Applications:</b> enterprise data centres, private and public cloud, hosting providers.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Discuss the activities performed by a virtualized data center. <span class="small">(Dec 2025 Q4a)</span></div>
+      <h4>6. Conclusion</h4>
+      <p>The virtualized data centre is where hardware becomes a flexible service; its activities make cloud elasticity and reliability possible.</p>
+
+      <div class="pq"><b>Likely questions:</b> Discuss the activities performed by a virtualized data center. (Dec 2025 Q4a)</div>
     </div>
   </details>
 </section>
