@@ -912,463 +912,1096 @@
 
 <!-- ================= UNIT 4 ================= -->
 <section id="u4">
-  <h2>Unit IV · Cloud security</h2>
-  <p class="small">Security questions appear in both papers. Learn VM security, vulnerability assessment and trusted computing.</p>
+  <h2>Unit IV · Cloud Computing Security</h2>
+  <p class="small">Covers all syllabus topics: security fundamentals, vulnerability assessment, privacy, security architecture, identity and access, autonomic security, VM and virtual-threat security, secure execution and communication.</p>
 
   <details class="topic" open>
-    <summary><span>4.1 Security architecture and its impact on data protection</span><span class="pri h">High</span></summary>
+    <summary><span>4.1 Cloud Security Fundamentals</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>A <b>cloud security architecture</b> is the planned set of controls that protects data, identities, networks and workloads in the cloud. It follows <b>defence in depth</b>: several independent layers, so a failure in one does not expose everything.</p>
+      <p><b>Cloud security</b> is the set of policies, technologies, controls and procedures that protect cloud infrastructure, applications, networks and data from unauthorised access, attacks and data loss. It is a <b>shared responsibility</b>: the provider secures the cloud, the customer secures what it puts in the cloud.</p>
 
       <h4>2. Labelled diagram</h4>
 <pre>
-  +--------------------------------------------------------+
-  | Identity and access (IAM, MFA)                          |
-  |  +--------------------------------------------------+  |
-  |  | Application security (input checks, WAF)          |  |
-  |  |  +------------------------------------------+    |  |
-  |  |  | VM and hypervisor security (isolation)    |    |  |
-  |  |  |  +----------------------------------+    |    |  |
-  |  |  |  | Data: encryption at rest / transit |    |    |  |
-  |  |  |  +----------------------------------+    |    |  |
-  |  |  +------------------------------------------+    |  |
-  |  +--------------------------------------------------+  |
-  | Network: segmentation, firewalls, monitoring            |
-  +--------------------------------------------------------+
+            +----------------------------------+
+            |          CLOUD SECURITY          |
+            +----------------------------------+
+                  |            |            |
+                  v            v            v
+          +-----------+ +-------------+ +-----------+
+          | DATA      | | APPLICATION | | NETWORK   |
+          | SECURITY  | | SECURITY    | | SECURITY  |
+          +-----------+ +-------------+ +-----------+
+                  \            |            /
+                   +---------------------+
+                   | IAM                 |
+                   +---------------------+
+                             |
+                   +---------------------+
+                   | MONITORING & AUDIT  |
+                   +---------------------+
 </pre>
 
-      <h4>3. Impact on data protection</h4>
+      <h4>3. Point-wise explanation</h4>
       <ul>
-        <li><b>Confidentiality:</b> encryption and access control keep data private.</li>
-        <li><b>Integrity:</b> hashing, signing and audit trails detect tampering.</li>
-        <li><b>Availability:</b> redundancy and DDoS defence keep data reachable.</li>
-        <li><b>Compliance:</b> logs and controls support laws such as GDPR and HIPAA.</li>
+        <li><b>CIA triad:</b> Confidentiality (only authorised access), Integrity (data not changed without permission), Availability (services accessible when needed).</li>
+        <li><b>Other principles:</b> authentication, authorisation, accountability and non-repudiation.</li>
+        <li><b>Data security:</b> encryption and backup.</li>
+        <li><b>Network security:</b> firewalls, VPNs, segmentation, intrusion detection.</li>
+        <li><b>Application security:</b> protection against SQL injection, XSS and insecure APIs.</li>
+        <li><b>Infrastructure security:</b> servers, storage, VMs and data centres.</li>
+        <li><b>Monitoring and disaster recovery:</b> logs, alerts, backups and recovery plans.</li>
       </ul>
 
-      <h4>4. Real-world example</h4>
-      <p>A hospital stores patient records in a cloud. Records are encrypted with keys the hospital controls, staff log in with MFA, and every access is logged. A stolen laptop gives an attacker nothing readable.</p>
+      <h4>4. Types of security controls</h4>
+      <table>
+        <tr><th>Control</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td>Preventive</td><td>Stops attacks</td><td>Firewall, encryption</td></tr>
+        <tr><td>Detective</td><td>Finds suspicious activity</td><td>IDS, audit logs</td></tr>
+        <tr><td>Corrective</td><td>Fixes problems</td><td>Patching, malware removal</td></tr>
+        <tr><td>Deterrent</td><td>Discourages attackers</td><td>Security policies</td></tr>
+        <tr><td>Recovery</td><td>Restores service</td><td>Backup, disaster recovery</td></tr>
+      </table>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>5. Real-world example</h4>
+      <p>An online bank on AWS encrypts customer data, uses IAM and MFA for administrators, restricts traffic with firewalls, takes regular backups and monitors for suspicious logins.</p>
+
+      <h4>6. Advantages, challenges and applications</h4>
       <ul>
-        <li><b>Advantages:</b> layered protection; limits damage from a single failure; supports audit.</li>
-        <li><b>Disadvantages:</b> complex to design and run; shared responsibility confuses roles.</li>
-        <li><b>Applications:</b> banking, healthcare, government, any SaaS product.</li>
+        <li><b>Advantages:</b> protects confidential data, centralised control, supports compliance, better disaster recovery.</li>
+        <li><b>Challenges:</b> data breaches, misconfigured storage, insider threats, weak authentication, shared-infrastructure risk, dependence on provider.</li>
+        <li><b>Applications:</b> banking, healthcare, e-commerce, government clouds, education platforms.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Discuss the importance of security architecture in cloud computing and its impact on data protection. <span class="small">(Jun 2025 Q5a)</span></div>
+      <div class="pq"><b>Likely questions:</b> Explain cloud security fundamentals with a neat diagram.</div>
     </div>
   </details>
 
-  <details class="topic" open>
-    <summary><span>4.2 Vulnerability assessment: methodology and tools for cloud</span><span class="pri vh">Very High</span></summary>
+  <details class="topic">
+    <summary><span>4.2 Vulnerability Assessment Tools for Cloud</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>A <b>vulnerability assessment</b> is a systematic search for security weaknesses in cloud systems, followed by a ranked list of fixes. It finds problems before attackers do. It differs from a penetration test: assessment finds and ranks; a pen test tries to exploit.</p>
+      <p><b>Cloud vulnerability assessment</b> identifies, analyses and ranks security weaknesses in cloud infrastructure, applications, networks and configurations. A <b>vulnerability</b> is a weakness an attacker can exploit. Assessment tools scan automatically and report risks.</p>
 
-      <h4>2. Labelled diagram: methodology</h4>
+      <h4>2. Labelled diagram</h4>
 <pre>
-  1. Scope and inventory --> 2. Discovery --> 3. Scanning
-          |                                        |
-          v                                        v
-  6. Re-scan and verify <-- 5. Remediation <-- 4. Analyse and rank
-                                  |
-                          7. Report to owners
+  CLOUD ENVIRONMENT (VMs, storage, APIs)
+            |
+            v
+  VULNERABILITY SCANNER (network / system / config scans)
+            |
+            v
+  IDENTIFY WEAKNESSES --> RISK ANALYSIS & PRIORITY
+            |
+            v
+  PATCH & REMEDIATE --> RE-SCAN & REPORT
 </pre>
 
-      <h4>3. Point-wise explanation: steps</h4>
+      <h4>3. Working</h4>
       <ul>
-        <li><b>Scope and inventory:</b> list VMs, storage, APIs, accounts, and the provider's shared responsibilities.</li>
-        <li><b>Discovery:</b> find live hosts, open ports, services and versions.</li>
-        <li><b>Scanning:</b> compare versions and configs against vulnerability databases (CVE); use authenticated scans where possible.</li>
-        <li><b>Analysis:</b> rank by severity (CVSS score) and exposure.</li>
-        <li><b>Remediation:</b> patch, change config, restrict access, or accept the risk with a record.</li>
-        <li><b>Verification:</b> re-scan to confirm the fix.</li>
+        <li><b>Asset discovery:</b> find VMs, databases, storage and networks.</li>
+        <li><b>Configuration scanning:</b> check for insecure settings, e.g. public storage buckets.</li>
+        <li><b>Vulnerability detection:</b> outdated software, weak passwords, open ports, known CVEs.</li>
+        <li><b>Risk analysis:</b> severity levels Critical, High, Medium, Low.</li>
+        <li><b>Reporting and remediation:</b> recommended fixes, patches, removal of unused services.</li>
+        <li><b>Reassessment:</b> re-scan to confirm the fix.</li>
       </ul>
 
       <h4>4. Tools</h4>
       <table>
-        <tr><th>Tool</th><th>Type</th><th>Use in cloud</th></tr>
-        <tr><td>Nessus, Qualys</td><td>Commercial scanner</td><td>Network and host scans, cloud agents</td></tr>
-        <tr><td>OpenVAS</td><td>Open-source scanner</td><td>Scanning own VMs</td></tr>
-        <tr><td>Nmap</td><td>Port and service discovery</td><td>Inventory and exposure checks</td></tr>
-        <tr><td>AWS Inspector, Azure Defender</td><td>Provider-native</td><td>Continuous workload scanning</td></tr>
+        <tr><th>Tool</th><th>Main purpose</th></tr>
+        <tr><td>Nessus</td><td>Scans systems and networks for known vulnerabilities</td></tr>
+        <tr><td>Qualys</td><td>Cloud-based vulnerability management</td></tr>
+        <tr><td>OpenVAS</td><td>Open-source vulnerability scanning</td></tr>
+        <tr><td>AWS Inspector</td><td>Vulnerabilities in AWS workloads</td></tr>
+        <tr><td>Microsoft Defender for Cloud</td><td>Cloud security posture and threat protection</td></tr>
+        <tr><td>Prowler, ScoutSuite, CloudSploit</td><td>Audit cloud configurations (AWS and multi-cloud)</td></tr>
+      </table>
+
+      <h4>5. Vulnerability types</h4>
+      <ul>
+        <li>Misconfiguration; unpatched software; weak authentication or no MFA.</li>
+        <li>Open ports; insecure APIs; excessive permissions; publicly exposed data.</li>
+      </ul>
+
+      <h4>6. Example</h4>
+      <p>A scan finds that a storage bucket holding customer documents is publicly readable. The admin removes public access, applies proper permissions and re-scans to confirm.</p>
+
+      <h4>7. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> early detection, automation, risk-ranked reports, compliance support.</li>
+        <li><b>Limitations:</b> false positives, new vulnerabilities may be missed, scans use resources, some tools are paid, a scan is not a guarantee of security.</li>
+        <li><b>Applications:</b> data centres, banking, e-commerce, government clouds, SaaS security.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain vulnerability assessment tools used in cloud computing. Examine the methodology of vulnerability assessment in cloud environments.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.3 Privacy and Security in Cloud</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Privacy</b> is about how personal information is collected, used, stored, shared and deleted. <b>Security</b> is about protecting systems and data from unauthorised access and damage. Privacy asks "should this data be used this way?"; security asks "can this data be stolen or changed?"</p>
+
+      <h4>2. Privacy requirements</h4>
+      <ul>
+        <li><b>Data ownership:</b> customers keep rights over their data.</li>
+        <li><b>Consent:</b> obtain consent before collecting personal data.</li>
+        <li><b>Data location:</b> know where data is stored and which laws apply.</li>
+        <li><b>Retention and deletion:</b> keep data no longer than needed; delete it securely.</li>
+        <li><b>Transparency:</b> providers explain their data-handling policies.</li>
+      </ul>
+
+      <h4>3. Security mechanisms</h4>
+      <ul>
+        <li><b>Encryption</b> (converts data to unreadable form using keys); <b>authentication</b> (who you are); <b>authorisation</b> (what you may access).</li>
+        <li><b>Firewall</b> and <b>IDS</b>; <b>MFA</b>; <b>backup</b>.</li>
+      </ul>
+
+      <h4>4. Privacy vs security</h4>
+      <table>
+        <tr><th>Basis</th><th>Cloud privacy</th><th>Cloud security</th></tr>
+        <tr><td>Meaning</td><td>Proper handling of personal data</td><td>Protection of systems and data</td></tr>
+        <tr><td>Main concern</td><td>Who may collect and use data?</td><td>Who may access or attack systems?</td></tr>
+        <tr><td>Techniques</td><td>Consent, retention, data policies</td><td>Encryption, firewalls, IAM</td></tr>
+        <tr><td>Example</td><td>Limiting use of customer information</td><td>Stopping hackers from reading records</td></tr>
       </table>
 
       <h4>5. Real-world example</h4>
-      <p>An IT team scans its cloud VMs and finds an old web server with a known CVE. It ranks the issue high, patches the server, re-scans to confirm, and records the change.</p>
+      <p>A healthcare app stores patient records in the cloud. Privacy policy defines how records are used; access control lets only authorised doctors view them; encryption protects them; audit logs record every access; retention rules define how long they are kept.</p>
 
-      <h4>6. Advantages, disadvantages and applications</h4>
+      <h4>6. Advantages, challenges and applications</h4>
       <ul>
-        <li><b>Advantages:</b> early detection; clear priorities; supports audits.</li>
-        <li><b>Disadvantages:</b> false positives; scans can disrupt services if not planned.</li>
-        <li><b>Applications:</b> routine security hygiene, audits, pre-launch checks.</li>
+        <li><b>Advantages:</b> protects confidentiality, builds trust, supports legal compliance, reduces leakage.</li>
+        <li><b>Challenges:</b> data in many locations, third-party access, insider threats, different privacy laws, insecure APIs.</li>
+        <li><b>Applications:</b> healthcare, online banking, government services, e-commerce, education, social networks.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Examine the methodology of conducting vulnerability assessments in cloud environments. <span class="small">(Dec 2025 Q5b)</span></div>
+      <div class="pq"><b>Likely questions:</b> Discuss privacy and security issues in cloud computing.</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>4.3 Trusted cloud computing and secure execution environments</span><span class="pri vh">Very High</span></summary>
+    <summary><span>4.4 Cloud Computing Security Architecture (general issues)</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Trusted cloud computing</b> means the platform can prove that its hardware, firmware and software are in the expected state before it runs a customer's workload. <b>Secure execution environments</b> are isolated areas inside a processor where code and data are protected even from the OS and hypervisor.</p>
+      <p><b>Cloud security architecture</b> is a structured framework of policies, technologies and controls showing how security is designed, implemented and maintained across the cloud. Its aims are secure communication, trusted execution, data protection and controlled access.</p>
 
-      <h4>2. Labelled diagram: chain of trust</h4>
+      <h4>2. Labelled diagram</h4>
 <pre>
-  Hardware root of trust (TPM / secure chip)
-        |  measures and verifies
-        v
-  Firmware / BIOS --> Bootloader --> Hypervisor
-                                         |
-                                         v
-  Remote attestation <-- proof of state -- Secure enclave / VM
+  CLOUD USERS
+      |
+  IDENTITY MANAGEMENT (authentication, IAM)
+      |
+  APPLICATION SECURITY (API, access control)
+      |
+  NETWORK SECURITY (firewall, VPN, IDS)
+      |
+  VIRTUALISATION SECURITY (hypervisor, VM isolation)
+      |
+  DATA SECURITY (encryption, backup)
+      |
+  SECURE CLOUD STORAGE
 </pre>
 
-      <h4>3. Point-wise explanation</h4>
+      <h4>3. General issues to consider</h4>
       <ul>
-        <li><b>Root of trust:</b> a tamper-resistant chip (TPM) stores keys and measurements.</li>
-        <li><b>Measured boot:</b> each stage checks the next before it runs.</li>
-        <li><b>Remote attestation:</b> the platform proves its state to the customer before data is sent.</li>
-        <li><b>Secure execution environment:</b> hardware isolation such as Intel SGX or ARM TrustZone keeps data protected in memory.</li>
-        <li><b>Secure communication:</b> encrypted channels between enclaves and between VMs.</li>
+        <li><b>Confidentiality, integrity, availability</b> of data and services.</li>
+        <li><b>Multi-tenancy:</b> tenants share hardware and must stay isolated.</li>
+        <li><b>Data location:</b> legal and compliance effects of geographic spread.</li>
+        <li><b>Secure communication</b> between users and servers.</li>
+        <li><b>Access management</b> by role and responsibility; <b>continuous monitoring</b>.</li>
       </ul>
 
       <h4>4. Real-world example</h4>
-      <p>A bank's cloud workload starts only after the platform proves its boot state matches a known-good hash. Card keys are processed inside an enclave, so even a compromised hypervisor cannot read them.</p>
+      <p>A hospital cloud layers identity checks, API authorisation, firewalls, hypervisor isolation and encrypted storage, so a failure in one layer does not expose all records.</p>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
+      <h4>5. Advantages, challenges and applications</h4>
       <ul>
-        <li><b>Advantages:</b> strong assurance; protects against insider and host-level attacks.</li>
-        <li><b>Disadvantages:</b> needs special hardware; performance cost; complex key management.</li>
-        <li><b>Applications:</b> finance, healthcare, government, multi-tenant clouds.</li>
+        <li><b>Advantages:</b> systematic protection, reduced multi-tenancy risk, better trust.</li>
+        <li><b>Challenges:</b> complex design, hardware-level flaws, misconfiguration, performance overhead.</li>
+        <li><b>Applications:</b> banking, government, healthcare, enterprise and multi-tenant clouds.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Define trusted cloud computing and explain its importance in cloud security. <span class="small">(Jun 2025 Q5b)</span></div>
+      <div class="pq"><b>Likely questions:</b> Discuss the importance of security architecture in cloud computing. Explain cloud computing security architecture and its general issues.</div>
     </div>
   </details>
 
-  <details class="topic" open>
-    <summary><span>4.4 Hypervisor security and VM protection</span><span class="pri vh">Very High</span></summary>
+  <details class="topic">
+    <summary><span>4.5 Trusted Cloud Computing</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p>The hypervisor controls every VM on a host. If it is compromised, every VM on that host is exposed. <b>VM protection</b> is the set of controls that isolate VMs from each other and from the hypervisor.</p>
+      <p><b>Trusted cloud computing</b> lets users rely on the cloud platform to run applications securely and protect data according to policy. It uses trusted hardware, secure boot, isolation, encryption and <b>remote attestation</b>.</p>
 
-      <h4>2. Labelled diagram: threats</h4>
+      <h4>2. Labelled diagram</h4>
 <pre>
-  VM1 (attacker) --VM escape--> HYPERVISOR --> reads VM2, VM3 data
-       |                             ^
-       | side channel (shared cache)  | hypervisor bug / weak patching
-       v                             |
-  VM2 (victim) --------------------- +
+  CLOUD USER
+      ^
+      | remote attestation (proof of platform state)
+      |
+  TRUSTED CLOUD PLATFORM
+      |
+  +-----------+   +----------------+
+  | Secure    |   | Trusted        |
+  | boot      |   | hardware (TPM) |
+  +-----------+   +----------------+
+      |
+  ISOLATED APPLICATIONS
 </pre>
 
-      <h4>3. How hypervisor security impacts VM protection</h4>
+      <h4>3. Working</h4>
       <ul>
-        <li><b>Escape risk:</b> a bug can let code in one VM break out and reach the host.</li>
-        <li><b>Blast radius:</b> one hypervisor flaw affects all co-located VMs.</li>
-        <li><b>Side channels:</b> shared caches and memory can leak data between VMs.</li>
-        <li><b>Management plane:</b> weak admin access lets an attacker stop, copy or change VMs.</li>
+        <li>The server starts through a verified boot process.</li>
+        <li>Security components measure and verify key software.</li>
+        <li>The platform establishes its trusted state.</li>
+        <li>Remote attestation lets the user verify that state.</li>
+        <li>Applications run in protected environments; monitoring detects unexpected changes.</li>
       </ul>
 
-      <h4>4. VM security recommendations</h4>
+      <h4>4. Real-world example</h4>
+      <p>A Trusted Platform Module (TPM) checks platform integrity during boot, so a tampered boot loader is detected before workloads start.</p>
+
+      <h4>5. Advantages, limitations and applications</h4>
       <ul>
-        <li>Keep the hypervisor minimal and patched; enable secure boot.</li>
-        <li>Separate the management network from VM traffic; use MFA on admin consoles.</li>
-        <li>Harden each VM image; remove unused services; use golden images.</li>
-        <li>Encrypt VM disks and snapshots; restrict snapshot access.</li>
-        <li>Monitor VM behaviour and log hypervisor events centrally.</li>
+        <li><b>Advantages:</b> verifiable trust, protection against host-level tampering.</li>
+        <li><b>Limitations:</b> needs special hardware, adds overhead, complex to manage.</li>
+        <li><b>Applications:</b> finance, government, healthcare, multi-tenant clouds.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> What is trusted cloud computing? Explain its working. Define trusted cloud computing and explain its importance in cloud security.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.6 Secure Execution Environments and Communications</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>A <b>Secure Execution Environment (SEE)</b> is a protected area where applications and sensitive data run isolated from unauthorised software or users. <b>Secure communication</b> protects data in transit from interception and change.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  CLOUD CLIENT  <== TLS (encrypted, authenticated) ==>  CLOUD SERVER
+       |                                                    |
+  authentication                                      authentication
+       |                                                    |
+       +------------------> SECURE EXECUTION ENV <----------+
+                            (isolation, memory
+                             protection, encryption)
+</pre>
+
+      <h4>3. SEE mechanisms</h4>
+      <ul>
+        <li><b>Trusted Execution Environment (TEE):</b> isolated area for sensitive code (e.g. Intel SGX, ARM TrustZone).</li>
+        <li><b>Secure boot:</b> only trusted software loads at startup.</li>
+        <li><b>Memory isolation and data encryption; access control.</b></li>
+        <li><b>Remote attestation</b> to verify the environment.</li>
+      </ul>
+
+      <h4>4. Secure communication mechanisms</h4>
+      <ul>
+        <li><b>TLS</b> (encryption and integrity), <b>VPN</b> (protected tunnel), <b>digital certificates</b> and <b>digital signatures</b>.</li>
+        <li><b>Mutual authentication</b> and <b>key management</b>.</li>
       </ul>
 
       <h4>5. Real-world example</h4>
-      <p>A hosting provider learns of a hypervisor escape bug. It patches all hosts in a rolling window, moves high-risk tenants to dedicated hosts for a few days, and audits admin logins.</p>
+      <p>A doctor opens patient records over TLS after authentication. Sensitive computation runs inside a TEE, so data is protected in transit and during processing.</p>
 
-      <h4>6. Advantages, disadvantages and applications</h4>
+      <h4>6. Advantages, challenges and applications</h4>
       <ul>
-        <li><b>Advantages:</b> a hardened hypervisor gives a small attack surface; central patching.</li>
-        <li><b>Disadvantages:</b> a single point of failure; patching may need downtime or live migration.</li>
-        <li><b>Applications:</b> all IaaS providers and private clouds.</li>
+        <li><b>Advantages:</b> protects data during processing and transfer, builds trust.</li>
+        <li><b>Challenges:</b> extra hardware and software, performance cost, key management, firmware vulnerabilities.</li>
+        <li><b>Applications:</b> healthcare, finance, government and any cloud handling sensitive data.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Explain how hypervisor security impacts VM protection in cloud platforms. <span class="small">(Jun 2025 Q6a)</span></div>
+      <div class="pq"><b>Likely questions:</b> Explain secure execution environments and secure communication in cloud.</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>4.5 Identity management, access control and autonomic security</span><span class="pri h">High</span></summary>
+    <summary><span>4.7 Microarchitectures in Cloud Security</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Identity management (IdM)</b> creates, stores and verifies digital identities. <b>Access control</b> decides what an authenticated identity may do. <b>Autonomic security</b> lets the security system sense threats and respond on its own, inspired by IBM's autonomic computing model.</p>
+      <p><b>Microarchitecture</b> is the internal hardware design of a processor: caches, pipelines, execution units and memory management. VMs in a cloud share one physical processor, so weaknesses here can break isolation between workloads.</p>
 
-      <h4>2. Labelled diagram: autonomic loop (MAPE-K)</h4>
+      <h4>2. Security concerns</h4>
+      <ul>
+        <li><b>Cache timing attacks:</b> infer secrets from cache access timing.</li>
+        <li><b>Side-channel attacks:</b> use execution time, power or other indirect behaviour.</li>
+        <li><b>Speculative execution vulnerabilities:</b> optimisations leak data (Spectre and Meltdown class).</li>
+        <li><b>Shared-resource leakage</b> between co-located workloads.</li>
+      </ul>
+
+      <h4>3. Protection</h4>
+      <ul>
+        <li>Apply processor and firmware security updates.</li>
+        <li>Use hardware-assisted isolation; separate sensitive and untrusted workloads.</li>
+        <li>Follow the provider's security recommendations.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Discuss the role of microarchitectures in cloud security. Short note: Micro architectures (Dec 2025 Q8 c).</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.8 Identity Management, Access Control and Autonomic Security</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>A. Identity Management (IdM)</h4>
+      <p><b>IdM</b> creates, verifies, maintains and removes digital identities of users, devices and applications, so each identity gets the right access. It is part of IAM.</p>
+      <ul>
+        <li><b>Functions:</b> identity creation, authentication, authorisation, provisioning, de-provisioning, single sign-on (SSO), auditing.</li>
+        <li><b>Technologies:</b> LDAP, SAML, OAuth 2.0, OpenID Connect, MFA, SSO.</li>
+        <li><b>Example:</b> a college portal gives students, teachers and administrators separate identities with different rights.</li>
+      </ul>
+
+      <h4>B. Access Control</h4>
+      <p><b>Access control</b> decides which users or applications may use which resources and which operations they may perform.</p>
+      <table>
+        <tr><th>Basis</th><th>DAC</th><th>MAC</th><th>RBAC</th><th>ABAC</th></tr>
+        <tr><td>Full form</td><td>Discretionary</td><td>Mandatory</td><td>Role-Based</td><td>Attribute-Based</td></tr>
+        <tr><td>Who decides</td><td>Resource owner</td><td>Security policy</td><td>User's role</td><td>Attributes of user, resource, action, environment</td></tr>
+        <tr><td>Flexibility</td><td>High</td><td>Low</td><td>Medium</td><td>High</td></tr>
+        <tr><td>Example</td><td>Owner shares a file</td><td>Classified military data</td><td>Admin, teacher, student roles</td><td>Doctor sees a patient only when assigned</td></tr>
+      </table>
+
+      <h4>C. Autonomic Security</h4>
+      <p><b>Autonomic security</b> lets a cloud system monitor, detect, analyse and respond to threats with little human effort, based on autonomic computing (systems that manage themselves).</p>
+      <ul>
+        <li><b>Working:</b> self-monitoring, threat detection, analysis, decision by policy, automatic response, recovery, continuous improvement.</li>
+        <li><b>Four properties:</b> self-configuration (auto firewall setup), self-healing (restart failed service), self-optimisation (balance load), self-protection (block a suspicious IP).</li>
+        <li><b>Limitations:</b> wrong policies can block real users, false positives, complex design; advanced attacks may still need humans.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain identity management and access control in cloud computing. Explain different access-control models with a comparison. What is autonomic security? Explain its working and properties.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>4.9 Cloud Security Challenges: Virtualization Security Management and Virtual Threats</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>A. Virtualization Security Management</h4>
+      <p>Protects VMs, hypervisors, virtual networks and virtual storage. Techniques:</p>
+      <ul>
+        <li><b>VM isolation</b> (one VM cannot reach another's memory or files); <b>hypervisor protection</b>.</li>
+        <li><b>VM monitoring, patch management, secure VM migration.</b></li>
+        <li><b>Access control</b> for VMs; <b>resource management</b> so one VM cannot starve others.</li>
+      </ul>
+
 <pre>
-  MONITOR (logs, traffic, identity events)
-     |
-     v
-  ANALYSE (is this normal? risk score)
-     |
-     v
-  PLAN (step-up MFA, block session, isolate VM)
-     |
-     v
-  EXECUTE (apply policy)  --> KNOWLEDGE (policies, past incidents)
-     |                                  |
-     +----------------- feeds back -----+
+  CLOUD USERS
+      |
+  VM1   VM2   VM3          (isolated workloads)
+      \   |   /
+  HYPERVISOR SECURITY
+      |
+  PHYSICAL HARDWARE
+      |
+  MONITORING | ISOLATION | PATCHING
 </pre>
 
-      <h4>3. Point-wise explanation</h4>
-      <ul>
-        <li><b>Self-protecting:</b> blocks suspicious logins automatically.</li>
-        <li><b>Self-healing:</b> isolates an infected VM and restores it from a clean image.</li>
-        <li><b>Self-configuring:</b> applies new security policy when a workload moves.</li>
-        <li><b>Self-optimising:</b> adjusts controls to balance security and speed.</li>
-        <li><b>Access control models:</b> role-based (RBAC) and attribute-based (ABAC), with least privilege.</li>
-      </ul>
+      <h4>B. Virtual Threats</h4>
+      <table>
+        <tr><th>Threat</th><th>Meaning</th></tr>
+        <tr><td>Hypervisor attack</td><td>Exploiting hypervisor weakness to compromise the host</td></tr>
+        <tr><td>VM escape</td><td>Code in one VM breaks isolation and reaches the host or others</td></tr>
+        <tr><td>VM hopping</td><td>Moving from one compromised VM to another</td></tr>
+        <tr><td>VM sprawl</td><td>Too many unmanaged VMs, hard to secure</td></tr>
+        <tr><td>Insecure VM images</td><td>Templates with old software, malware or credentials</td></tr>
+        <tr><td>Snapshot / image theft</td><td>Unauthorised access to VM snapshots</td></tr>
+        <tr><td>Virtual network attack</td><td>Exploiting virtual switches or network configuration</td></tr>
+        <tr><td>Denial of service</td><td>Exhausting VM resources</td></tr>
+      </table>
+      <p><b>Protection:</b> secure, updated hypervisors; strong isolation; scan images before deployment; monitor virtual traffic; remove unused VMs; encrypt snapshots and images.</p>
 
-      <h4>4. Real-world example</h4>
-      <p>An employee logs in from a new country at 3 a.m. The system raises the risk score, asks for MFA, and blocks the session when the second factor fails. No admin acted manually.</p>
+      <h4>Example</h4>
+      <p>An attacker exploits a hypervisor flaw on a shared host. If isolation fails, other customers' VMs are also exposed, which is why the flaw must be patched on every host.</p>
 
-      <h4>5. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> faster response; fewer manual steps; adapts to dynamic cloud workloads.</li>
-        <li><b>Disadvantages:</b> false positives can lock out users; complex to tune.</li>
-        <li><b>Applications:</b> dynamic multi-tenant clouds, zero-trust access, SaaS logins.</li>
-      </ul>
-
-      <div class="pq"><b>Likely questions:</b> (1) Discuss in brief the concept of autonomic security and how it enhances identity and access management. <span class="small">(Jun 2025 Q6b; Dec 2025 Q6b)</span></div>
+      <div class="pq"><b>Likely questions:</b> Explain virtualization security management and virtual threats.</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>4.6 Research challenges and future trends in cloud security and privacy</span><span class="pri h">High</span></summary>
+    <summary><span>4.10 VM Security Recommendations and VM-Specific Security Techniques</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p>Cloud security and privacy research asks how to keep data protected and private when the owner does not control the hardware, the network or the other tenants.</p>
+      <h4>A. VM security recommendations (life cycle)</h4>
+      <ol>
+        <li>Create the VM from a trusted, verified image.</li>
+        <li>Configure access control with least privilege and strong authentication (MFA).</li>
+        <li>Install security updates for OS, applications and hypervisor.</li>
+        <li>Enable firewalls; disable unused services and ports.</li>
+        <li>Encrypt disks, snapshots and backups; keep VMs isolated.</li>
+        <li>Monitor logs, traffic and resource use.</li>
+        <li>On retirement, remove data and credentials securely.</li>
+      </ol>
 
-      <h4>2. Key challenges</h4>
+      <h4>B. VM-specific security techniques</h4>
+<pre>
+  VM SECURITY
+     |
+  +----------+----------+----------+
+  | VM       | Virtual  | Memory   |
+  | isolation| disk enc.| protect. |
+  +----------+----------+----------+
+     |
+  Secure VM migration  -->  Monitoring & access control  -->  PROTECTED VM
+</pre>
       <ul>
-        <li><b>Multi-tenancy:</b> isolating tenants on shared hardware.</li>
-        <li><b>Data sovereignty and privacy:</b> knowing where data is and which law applies.</li>
-        <li><b>Encrypted computation:</b> processing encrypted data is still slow for most workloads.</li>
-        <li><b>Key management:</b> protecting keys across many services and regions.</li>
-        <li><b>Shared responsibility:</b> unclear boundaries between provider and customer.</li>
-        <li><b>Attacks on AI and ML services:</b> model theft, data poisoning, prompt injection.</li>
+        <li><b>Virtual disk encryption</b> protects stored data if disk files are stolen (key must be protected).</li>
+        <li><b>Memory protection</b> stops unauthorised memory access; hardware assistance helps.</li>
+        <li><b>Secure VM migration</b> uses authenticated, encrypted channels.</li>
+        <li><b>VM image security</b> and <b>snapshot protection</b>.</li>
+        <li><b>Hypervisor hardening</b> and <b>virtual network security</b> (virtual firewalls, segmentation).</li>
       </ul>
 
-      <h4>3. Future trends</h4>
-      <ul>
-        <li>Confidential computing with hardware enclaves.</li>
-        <li>Zero-trust architecture by default.</li>
-        <li>Homomorphic encryption and privacy-preserving analytics as they mature.</li>
-        <li>Autonomic and AI-driven threat detection.</li>
-      </ul>
+      <h4>C. Example</h4>
+      <p>A company keeps customer data in a VM with encrypted disks, restricted admin access and encrypted migration. Even if the VM moves to another host, the data stays protected.</p>
 
-      <h4>4. Conclusion</h4>
-      <p>Cloud security will move from perimeter defence toward verified, policy-driven and privacy-preserving processing. Research must close the cost and usability gap to make that practical.</p>
-
-      <div class="pq"><b>Likely questions:</b> (1) Evaluate the current research challenges and future trends in cloud security and privacy protection. <span class="small">(Dec 2025 Q6a)</span></div>
-    </div>
-  </details>
-
-  <details class="topic">
-    <summary><span>4.7 Microarchitectures in cloud security (short note)</span><span class="pri h">High</span></summary>
-    <div class="ans">
-      <h4>1. Definition</h4>
-      <p><b>Microarchitecture</b> is the internal design of a processor: its pipeline, caches, branch predictor and execution units. Cloud VMs share these physical parts, so their design affects security.</p>
-
-      <h4>2. Security points</h4>
-      <ul>
-        <li><b>Shared caches:</b> side-channel attacks (the Spectre and Meltdown class) can leak data between co-located VMs.</li>
-        <li><b>Isolation mitigations:</b> cache partitioning, disabling SMT for sensitive VMs, microcode updates.</li>
-        <li><b>Secure execution:</b> enclaves rely on microarchitecture support for memory encryption.</li>
-      </ul>
-
-      <h4>3. Conclusion</h4>
-      <p>Cloud isolation is only as strong as the microarchitecture that separates tenants.</p>
+      <div class="pq"><b>Likely questions:</b> Discuss VM security recommendations and VM-specific security techniques.</div>
     </div>
   </details>
 </section>
 
 <!-- ================= UNIT 5 ================= -->
 <section id="u5">
-  <h2>Unit V · Platforms, SOA and open issues</h2>
-  <p class="small">Inter-cloud, sky computing and QoS are high-yield. Short notes on open-source platforms are common.</p>
+  <h2>Unit V · SOA, Platforms, Performance and Issues</h2>
+  <p class="small">Covers all 21 syllabus topics. Topics marked <span class="label">Conceptual</span> are not defined in a verified public source; check your textbook.</p>
 
   <details class="topic" open>
-    <summary><span>5.1 QoS issues in cloud vs traditional computing</span><span class="pri vh">Very High</span></summary>
+    <summary><span>5.1 SOA and Cloud; SOA and IaaS</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Quality of Service (QoS)</b> is the measurable level of performance a service promises: response time, throughput, availability, reliability and security. In cloud, QoS is set by an SLA between provider and customer.</p>
-
-      <h4>2. Comparison table</h4>
-      <table>
-        <tr><th>Basis</th><th>Traditional computing</th><th>Cloud computing</th></tr>
-        <tr><td>Resources</td><td>Dedicated, fixed</td><td>Shared, elastic (multi-tenant)</td></tr>
-        <tr><td>QoS control</td><td>Owner controls all</td><td>Provider controls infrastructure; SLA sets targets</td></tr>
-        <tr><td>Variability</td><td>Predictable load</td><td>Noisy neighbours; network variability</td></tr>
-        <tr><td>Network</td><td>Usually local LAN</td><td>Internet path; latency varies</td></tr>
-        <tr><td>Measurement</td><td>Internal monitoring</td><td>SLA metrics, linked to billing</td></tr>
-      </table>
-
-      <h4>3. Point-wise explanation</h4>
-      <ul>
-        <li><b>Metrics:</b> response time, throughput, uptime, jitter, packet loss.</li>
-        <li><b>Mechanisms:</b> load balancing, auto-scaling, priority queues, CDN caching.</li>
-        <li><b>SLA:</b> contractual targets, with credits if missed.</li>
-      </ul>
-
-      <h4>4. Real-world example</h4>
-      <p>A video service promises 99.9% uptime and under 200 ms latency. Auto-scaling and a CDN keep the target during peak evenings.</p>
-
-      <div class="pq"><b>Likely questions:</b> (1) Explain how QoS in cloud computing differs from traditional computing environments. <span class="small">(Jun 2025 Q7a)</span></div>
-    </div>
-  </details>
-
-  <details class="topic" open>
-    <summary><span>5.2 Sky computing and inter-cloud communication</span><span class="pri vh">Very High</span></summary>
-    <div class="ans">
-      <h4>1. Definition and introduction</h4>
-      <p><b>Inter-cloud computing</b> lets two or more clouds exchange data and workloads through agreed interfaces. <b>Sky computing</b> goes one level higher: a layer that federates many clouds into one pool, so a user sees a single resource across providers.</p>
+      <p><b>SOA</b> builds applications from reusable, <b>loosely coupled</b> services that talk through standard interfaces. Cloud provides the servers, storage and platform that host those services. <b>IaaS</b> supplies the virtual machines, storage and networks on which SOA services run.</p>
 
       <h4>2. Labelled diagram</h4>
 <pre>
-  +--------------------------------------------------+
-  |  USER / APPLICATION                               |
-  +-------------------------+------------------------+
-                            |
-  +-------------------------v------------------------+
-  |  SKY LAYER: broker, placement, identity, SLA      |
-  +----+-----------------+----------------------+-----+
-       |                 |                      |
-  +----v-----+      +----v-----+           +----v-----+
-  | Cloud A  |<---->| Cloud B  |<--------->| Cloud C  |  inter-cloud links
-  | (AWS)    |      | (Azure)  |           | (private)|
-  +----------+      +----------+           +----------+
+  CLOUD USERS
+      |
+  SERVICE REQUEST
+      |
+  SOA SERVICE LAYER:  [User service] [Payment service] [Order service]
+      |                  (discovered through a registry, linked by a service bus)
+  IaaS LAYER:  virtual machines | storage | networking
+      |
+  PHYSICAL DATA CENTRE
 </pre>
 
-      <h4>3. How inter-cloud communication works</h4>
+      <h4>3. Key SOA components</h4>
       <ul>
-        <li><b>Discovery:</b> the broker finds clouds that offer the needed resource.</li>
-        <li><b>Negotiation:</b> agree on price, SLA and security policy.</li>
-        <li><b>Connection:</b> set up secure links (VPN or private interconnect) using standard APIs.</li>
-        <li><b>Transfer:</b> move VMs, images or data between clouds, encrypted.</li>
-        <li><b>Monitoring:</b> track performance and billing across all clouds.</li>
+        <li><b>Service provider</b> and <b>service consumer.</b></li>
+        <li><b>Service registry</b> (discovery), <b>service contract</b> (operations, inputs, outputs), <b>service interface</b>, <b>service bus</b>.</li>
+        <li><b>Loose coupling:</b> services depend only on interfaces.</li>
       </ul>
 
-      <h4>4. Real-world example</h4>
-      <p>A research job needs 500 GPUs. The sky layer splits the job across a private cloud and two public clouds, and results are pulled back into one storage place.</p>
-
-      <h4>5. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> scalability beyond one provider; avoids lock-in; better availability.</li>
-        <li><b>Disadvantages:</b> interoperability is hard; data transfer costs; security across boundaries.</li>
-        <li><b>Applications:</b> scientific computing, disaster recovery, multi-cloud SaaS.</li>
-      </ul>
-
-      <div class="pq"><b>Likely questions:</b> (1) Explain how inter-cloud communication works in sky computing. <span class="small">(Jun 2025 Q7b)</span></div>
-    </div>
-  </details>
-
-  <details class="topic" open>
-    <summary><span>5.3 Anomaly elastic computing platform; cloud vs inter-cloud vs sky computing</span><span class="pri vh">Very High</span></summary>
-    <div class="ans">
-      <h4>1. Comparison table</h4>
+      <h4>4. SOA vs IaaS</h4>
       <table>
-        <tr><th>Basis</th><th>Cloud computing</th><th>Inter-cloud computing</th><th>Sky computing</th></tr>
-        <tr><td>Scope</td><td>One provider</td><td>Several clouds, linked directly</td><td>Many clouds, federated by a sky layer</td></tr>
-        <tr><td>Resource sharing</td><td>Within the provider's pool</td><td>Shared between named clouds</td><td>Shared across all member clouds</td></tr>
-        <tr><td>Scalability</td><td>Limited to one provider's capacity</td><td>Higher; depends on links</td><td>Highest; pools many providers</td></tr>
-        <tr><td>Lock-in</td><td>High</td><td>Medium</td><td>Low</td></tr>
-        <tr><td>Complexity</td><td>Low</td><td>Medium</td><td>High</td></tr>
+        <tr><th>Basis</th><th>SOA</th><th>IaaS</th></tr>
+        <tr><td>Meaning</td><td>Software architecture</td><td>Cloud service model</td></tr>
+        <tr><td>Purpose</td><td>Organise apps into services</td><td>Provide computing infrastructure</td></tr>
+        <tr><td>Focus</td><td>Service design and communication</td><td>Servers, storage, networks</td></tr>
+        <tr><td>Example</td><td>Payment service</td><td>AWS EC2</td></tr>
       </table>
 
-      <h4>2. Anomaly elastic computing platform: features and design</h4>
-      <p>An <b>elastic computing platform</b> scales resources up and down by policy. The <b>anomaly</b> part means the platform also watches for unusual patterns in load, errors or access, and acts on them (isolate, scale, alert).</p>
+      <h4>5. Real-world example</h4>
+      <p>An online shop splits login, catalogue, cart, payment and order tracking into services. Each service runs on IaaS and scales on its own.</p>
+
+      <h4>6. Advantages, limitations and applications</h4>
       <ul>
-        <li><b>Monitoring layer:</b> collects metrics and logs from VMs and services.</li>
-        <li><b>Anomaly detection:</b> statistical or ML models flag unusual behaviour.</li>
-        <li><b>Elastic controller:</b> adds or removes VMs based on load and anomaly rules.</li>
-        <li><b>Policy engine:</b> thresholds, limits and cost caps.</li>
-        <li><b>Feedback loop:</b> results update the models and policies.</li>
+        <li><b>Advantages:</b> reuse, independent scaling, interoperability, easier maintenance.</li>
+        <li><b>Limitations:</b> many services to govern, network latency, security across services, provider dependence.</li>
+        <li><b>Applications:</b> e-commerce, banking, ERP, healthcare platforms.</li>
       </ul>
 
-      <h4>3. Real-world example</h4>
-      <p>An e-commerce site sees a sudden spike from one country that looks like a bot attack. The anomaly layer isolates that traffic and keeps normal user capacity scaling as usual.</p>
-
-      <div class="pq"><b>Likely questions:</b> (1) Describe the features and design of the anomaly elastic computing platform. <span class="small">(Dec 2025 Q7a)</span> (2) Compare cloud, inter-cloud and sky computing in terms of resource sharing and scalability. <span class="small">(Dec 2025 Q7b)</span></div>
+      <div class="pq"><b>Likely questions:</b> Explain SOA and its relationship with cloud computing with a diagram. Explain the relationship between SOA and IaaS.</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>5.4 SOA and cloud; SOA and IaaS; loosely coupled services</span><span class="pri h">High</span></summary>
+    <summary><span>5.2 Cloud Infrastructure Benchmarks</span><span class="pri h">High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>SOA</b> designs systems as reusable services with standard contracts. In cloud, SOA is how services are offered, combined and sold. Its key property is <b>loose coupling</b>: services interact through interfaces without depending on each other's internal code.</p>
+      <p><b>Benchmarking</b> measures the performance, efficiency and reliability of cloud resources (CPU, memory, storage, network, VMs, response time) so providers and configurations can be compared.</p>
 
-      <h4>2. Role of loosely coupled services</h4>
+      <h4>2. Parameters</h4>
       <ul>
-        <li><b>Independence:</b> one service can change or fail without breaking others.</li>
-        <li><b>Reuse:</b> the same payment or login service serves many apps.</li>
-        <li><b>Scalability:</b> each service scales on its own.</li>
-        <li><b>Integration:</b> partners connect through published APIs.</li>
-        <li><b>SOA and IaaS:</b> IaaS provides the virtual infrastructure on which SOA services run and scale.</li>
+        <li><b>CPU, memory and storage performance</b> (throughput, IOPS, latency).</li>
+        <li><b>Network performance</b> (bandwidth, latency, packet loss).</li>
+        <li><b>Response time, scalability, availability.</b></li>
       </ul>
 
-      <h4>3. Real-world example</h4>
-      <p>A travel site combines flight, hotel and payment services from three partners. Each can be upgraded separately without changing the booking site.</p>
+      <h4>3. Common tools</h4>
+      <table>
+        <tr><th>Tool</th><th>Purpose</th></tr>
+        <tr><td>SPEC Cloud</td><td>Cloud infrastructure performance</td></tr>
+        <tr><td>Geekbench</td><td>Processor performance</td></tr>
+        <tr><td>Sysbench</td><td>CPU, memory and database tests</td></tr>
+        <tr><td>FIO</td><td>Storage I/O</td></tr>
+        <tr><td>Iperf3</td><td>Network throughput</td></tr>
+        <tr><td>YCSB</td><td>Data-store workloads</td></tr>
+        <tr><td>Apache JMeter</td><td>Application load testing</td></tr>
+      </table>
 
-      <h4>4. Advantages, disadvantages and applications</h4>
+      <h4>4. Working and example</h4>
+      <p>Select the infrastructure, define the workload, run CPU, memory, storage and network tests, collect and analyse results, compare providers and prepare a report. A company runs the same shop workload on two configurations and picks the one with better response time per rupee.</p>
+
+      <h4>5. Advantages, limitations and applications</h4>
       <ul>
-        <li><b>Advantages:</b> flexibility, reuse, faster change.</li>
-        <li><b>Disadvantages:</b> many moving parts; network latency; governance of many services.</li>
-        <li><b>Applications:</b> enterprise integration, e-commerce, banking APIs.</li>
+        <li><b>Advantages:</b> informed provider choice, bottleneck detection, capacity planning.</li>
+        <li><b>Limitations:</b> results depend on test conditions; may not match real workloads; cloud performance varies over time.</li>
       </ul>
 
-      <div class="pq"><b>Likely questions:</b> (1) Explain the role of loosely coupled services in SOA and how they benefit cloud applications. <span class="small">(Jun 2025 Q6b)</span></div>
+      <div class="pq"><b>Likely questions:</b> Discuss cloud infrastructure benchmarking and its tools.</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>5.5 Mobile cloud computing, OLAP, business intelligence and cloud benchmarks</span><span class="pri h">High</span></summary>
+    <summary><span>5.3 OLAP (Online Analytical Processing)</span><span class="pri vh">Very High</span></summary>
     <div class="ans">
       <h4>1. Definition and introduction</h4>
-      <p><b>Mobile cloud computing</b> runs heavy processing or storage on cloud servers while the phone handles the user interface, saving battery and device limits. <b>OLAP</b> lets users analyse multi-dimensional data quickly. <b>Business intelligence (BI)</b> turns data into reports and decisions. <b>Benchmarks</b> measure cloud performance for comparison.</p>
+      <p><b>OLAP</b> analyses large multidimensional data from many viewpoints, so managers can run complex queries and find trends. It usually sits on a data warehouse.</p>
 
-      <h4>2. Key points</h4>
+      <h4>2. Labelled diagram: OLAP architecture</h4>
+<pre>
+  DATA SOURCES (sales, finance, customers)
+        |
+  ETL (extract, transform, load)
+        |
+  DATA WAREHOUSE
+        |
+  OLAP SERVER  --> ROLL-UP | DRILL-DOWN | SLICE | DICE | PIVOT
+        |
+  REPORTS / ANALYSIS
+</pre>
+
+      <h4>3. Data cube</h4>
+      <p>Dimensions: time (day, month, year), location (city, state), product (name, category). Measures: sales amount, quantity.</p>
+
+      <h4>4. OLAP operations</h4>
+      <table>
+        <tr><th>Operation</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>Roll-up</td><td>Summarise to a higher level</td><td>Daily sales to monthly</td></tr>
+        <tr><td>Drill-down</td><td>Go to more detail</td><td>Yearly sales to monthly</td></tr>
+        <tr><td>Slice</td><td>Fix one dimension value</td><td>Sales for 2026 only</td></tr>
+        <tr><td>Dice</td><td>Select ranges on several dimensions</td><td>Selected products in selected cities</td></tr>
+        <tr><td>Pivot</td><td>Rotate the view</td><td>Product view instead of location view</td></tr>
+      </table>
+
+      <h4>5. Types of OLAP</h4>
+      <table>
+        <tr><th>Type</th><th>Full form</th><th>Description</th></tr>
+        <tr><td>MOLAP</td><td>Multidimensional OLAP</td><td>Data in multidimensional structures</td></tr>
+        <tr><td>ROLAP</td><td>Relational OLAP</td><td>Uses relational tables</td></tr>
+        <tr><td>HOLAP</td><td>Hybrid OLAP</td><td>Mix of MOLAP and ROLAP</td></tr>
+        <tr><td>DOLAP</td><td>Desktop OLAP</td><td>Local analysis on a desktop</td></tr>
+      </table>
+
+      <h4>6. Example, advantages and applications</h4>
+      <p>A retailer rolls up daily sales into months, drills into a bad month, slices one year and dices selected products by city.</p>
       <ul>
-        <li><b>Mobile offloading:</b> the phone sends tasks to the cloud and receives results.</li>
-        <li><b>OLAP:</b> cubes with roll-up and drill-down views over sales, time and region data.</li>
-        <li><b>BI:</b> dashboards and reports for managers, often delivered as SaaS.</li>
-        <li><b>e-Business and ISV:</b> independent software vendors sell their apps as cloud services.</li>
-        <li><b>Benchmarks:</b> CPU, I/O, network and latency tests; compare price per unit of work.</li>
-        <li><b>Monitoring commands:</b> tools such as top, vmstat and cloud CLI metrics show usage.</li>
+        <li><b>Advantages:</b> fast multidimensional analysis, trend finding, better decisions.</li>
+        <li><b>Limitations:</b> storage-heavy, complex data preparation, refresh needed after updates, costly to start.</li>
+        <li><b>Applications:</b> retail, banking, healthcare analytics, forecasting, inventory.</li>
       </ul>
 
-      <h4>3. Real-world example</h4>
-      <p>A field sales app sends a photo to a cloud service that recognises products and returns the stock count within seconds.</p>
-
-      <h4>4. Advantages, disadvantages and applications</h4>
-      <ul>
-        <li><b>Advantages:</b> low device load; powerful analysis anywhere.</li>
-        <li><b>Disadvantages:</b> depends on the network; privacy on mobile.</li>
-        <li><b>Applications:</b> mobile banking, field service, retail analytics.</li>
-      </ul>
+      <div class="pq"><b>Likely questions:</b> Explain OLAP architecture and its operations with a diagram. Compare MOLAP, ROLAP and HOLAP.</div>
     </div>
   </details>
 
   <details class="topic">
-    <summary><span>5.6 Issues in cloud computing (open problems)</span><span class="pri h">High</span></summary>
+    <summary><span>5.4 Business Intelligence (BI)</span><span class="pri h">High</span></summary>
     <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Business Intelligence</b> is the set of processes and tools that collect, integrate, analyse and present business data so decisions can be made. Cloud BI gives access to these tools as a service.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  DATA SOURCES (ERP, CRM, sales, database)
+        |
+  ETL
+        |
+  DATA WAREHOUSE (cloud)
+        |
+  BI ANALYTICS (OLAP, data mining)
+        |
+  REPORTS & DASHBOARDS
+        |
+  BUSINESS DECISIONS
+</pre>
+
+      <h4>3. Types of analysis</h4>
+      <table>
+        <tr><th>Type</th><th>Question</th><th>Example</th></tr>
+        <tr><td>Descriptive</td><td>What happened?</td><td>Last month's sales</td></tr>
+        <tr><td>Diagnostic</td><td>Why?</td><td>Reason for a sales drop</td></tr>
+        <tr><td>Predictive</td><td>What may happen?</td><td>Sales forecast</td></tr>
+        <tr><td>Prescriptive</td><td>What to do?</td><td>Recommended stock level</td></tr>
+      </table>
+
+      <h4>4. Example, advantages and applications</h4>
+      <p>An e-commerce firm studies sales, buying behaviour, returns and regional results to plan marketing and stock.</p>
       <ul>
-        <li><b>Security and privacy:</b> data on shared hardware; legal access.</li>
-        <li><b>Vendor lock-in and portability:</b> proprietary APIs make migration hard.</li>
-        <li><b>Interoperability:</b> clouds do not share standard formats.</li>
-        <li><b>Performance and latency:</b> internet paths and noisy neighbours.</li>
-        <li><b>Cost:</b> unplanned usage; data egress fees.</li>
-        <li><b>Reliability:</b> single-region failures; SLA gaps.</li>
-        <li><b>Skills gap:</b> few staff with cloud and security skills.</li>
+        <li><b>Advantages:</b> better decisions, central data, faster reports, trend detection.</li>
+        <li><b>Limitations:</b> poor data quality distorts results, cost, skilled staff needed, sensitive data must be protected.</li>
+        <li><b>Applications:</b> banking, retail, healthcare, marketing, supply chain.</li>
       </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain Business Intelligence architecture and its components. Differentiate BI and OLAP.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.5 e-Business</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>e-Business</b> means conducting business over electronic networks: online buying and selling, payments, CRM, supply chain, marketing and customer support.</p>
+
+      <h4>2. Components</h4>
+      <ul>
+        <li><b>E-commerce</b>, <b>e-payment</b> (cards, UPI, net banking, gateways).</li>
+        <li><b>CRM</b>, <b>SCM</b>, <b>ERP</b>, <b>digital marketing</b>.</li>
+        <li><b>Cloud infrastructure</b> for compute, storage and database.</li>
+      </ul>
+
+      <h4>3. e-Business models</h4>
+      <table>
+        <tr><th>Model</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>B2B</td><td>Business to business</td><td>Manufacturer to wholesaler</td></tr>
+        <tr><td>B2C</td><td>Business to consumer</td><td>Online shopping</td></tr>
+        <tr><td>C2C</td><td>Consumer to consumer</td><td>Second-hand marketplace</td></tr>
+        <tr><td>C2B</td><td>Consumer to business</td><td>Freelancer offering services</td></tr>
+        <tr><td>B2G</td><td>Business to government</td><td>Online government tenders</td></tr>
+      </table>
+
+      <h4>4. Example</h4>
+      <p>During a festival sale, a shop's cloud servers scale to handle extra traffic and orders, then scale back.</p>
+
+      <h4>5. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> global reach, 24-hour availability, lower cost, faster transactions, analytics.</li>
+        <li><b>Limitations:</b> cyber risk, payment fraud, internet dependence, privacy concerns, logistics.</li>
+        <li><b>Applications:</b> online retail, digital banking, education, travel, e-marketplaces.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Describe e-Business and its different models.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.6 ISV (Independent Software Vendor)</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p>An <b>ISV</b> develops and sells software independently of hardware makers and cloud providers. ISVs build products such as accounting, CRM, ERP and security tools and often deliver them through cloud platforms.</p>
+
+      <h4>2. Role in cloud</h4>
+      <ul>
+        <li><b>IaaS:</b> deploys and manages its applications on virtual infrastructure.</li>
+        <li><b>PaaS:</b> builds applications on the provider's development platform.</li>
+        <li><b>SaaS:</b> delivers ready-to-use software by subscription.</li>
+        <li>Also handles integration, updates, support and licensing.</li>
+      </ul>
+
+      <h4>3. Example</h4>
+      <p>A firm builds an online accounting app, hosts it on a cloud platform and sells monthly subscriptions. It is the ISV; the cloud provider supplies infrastructure.</p>
+
+      <h4>4. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> global customers, low hardware cost, easy updates, recurring revenue.</li>
+        <li><b>Limitations:</b> provider dependence, security responsibility, competition, vendor lock-in.</li>
+        <li><b>Applications:</b> accounting, CRM/ERP, healthcare software, security, analytics.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> What is an ISV? Explain its role in cloud computing.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.7 Cloud Performance Monitoring Commands</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Performance monitoring</b> continuously measures the performance, availability and resource use of cloud infrastructure and applications, to find bottlenecks and failures.</p>
+
+      <h4>2. Linux commands</h4>
+      <table>
+        <tr><th>Command</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td>top</td><td>Live processes, CPU and memory</td><td><code>top</code></td></tr>
+        <tr><td>free -h</td><td>Memory use</td><td><code>free -h</code></td></tr>
+        <tr><td>df -h</td><td>Disk space</td><td><code>df -h</code></td></tr>
+        <tr><td>du -sh</td><td>Size of a directory</td><td><code>du -sh /var/log</code></td></tr>
+        <tr><td>vmstat</td><td>CPU, memory and system stats</td><td><code>vmstat 2 5</code></td></tr>
+        <tr><td>iostat</td><td>CPU and disk I/O</td><td><code>iostat -xz 2 5</code></td></tr>
+        <tr><td>sar</td><td>Collected system activity</td><td><code>sar -u 2 5</code></td></tr>
+        <tr><td>uptime</td><td>Uptime and load averages</td><td><code>uptime</code></td></tr>
+        <tr><td>ps aux</td><td>List processes</td><td><code>ps aux</code></td></tr>
+        <tr><td>ping</td><td>Reachability and round-trip time</td><td><code>ping example.com</code></td></tr>
+        <tr><td>ss -tuln</td><td>Listening sockets</td><td><code>ss -tuln</code></td></tr>
+        <tr><td>iperf3</td><td>Network throughput</td><td><code>iperf3 -c server</code></td></tr>
+      </table>
+
+      <h4>3. Cloud monitoring tools</h4>
+      <p>Amazon CloudWatch, Azure Monitor, Google Cloud Monitoring, Prometheus (metrics), Grafana (dashboards), Nagios, Zabbix.</p>
+
+      <h4>4. Example</h4>
+      <p>On a Linux cloud VM, high CPU is found with <code>top</code>, a full disk with <code>df -h</code>, slow disk with <code>iostat</code>, and network issues with <code>ping</code>. The administrator then fixes the cause.</p>
+
+      <h4>5. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> finds problems early, supports capacity planning, improves availability.</li>
+        <li><b>Limitations:</b> needs expertise, adds overhead, shows only local view on a single VM, alert thresholds can be wrong.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain cloud performance monitoring commands with examples.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.8 Issues in Cloud Computing and QoS Issues</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>A. Issues in cloud computing</h4>
+      <table>
+        <tr><th>Issue</th><th>Possible solution</th></tr>
+        <tr><td>Data security</td><td>Encryption and access control</td></tr>
+        <tr><td>Privacy and compliance</td><td>Governance, consent, audits</td></tr>
+        <tr><td>Availability and outages</td><td>Redundancy, disaster recovery</td></tr>
+        <tr><td>Vendor lock-in and migration</td><td>Open standards, portable apps</td></tr>
+        <tr><td>Network dependence and latency</td><td>Reliable links, caching, regional choice</td></tr>
+        <tr><td>Cost</td><td>Budgets, usage monitoring</td></tr>
+        <tr><td>Multi-tenancy</td><td>Strong workload isolation</td></tr>
+      </table>
+
+      <h4>B. QoS issues</h4>
+      <p><b>QoS</b> is the agreed level of performance, reliability, availability and responsiveness, set in an <b>SLA</b>. Key parameters: availability, response time, throughput, latency, reliability, scalability, security, resource utilisation.</p>
+      <ul>
+        <li><b>Issues:</b> congestion, downtime, high response time, resource contention, low bandwidth, poor load distribution, SLA breaches.</li>
+        <li><b>Methods:</b> load balancing, auto-scaling, monitoring, redundancy, network optimisation, disaster recovery.</li>
+      </ul>
+
+      <h4>C. Example</h4>
+      <p>A banking app promises a set availability. Frequent downtime breaks the SLA, so the bank adds load balancing and a second region.</p>
+
+      <div class="pq"><b>Likely questions:</b> Discuss major issues in cloud computing and their solutions. Explain QoS parameters and SLA in cloud computing.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.9 Mobile Cloud Computing</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Mobile cloud computing</b> combines mobile devices with cloud resources for storage, processing and applications. Heavy tasks are offloaded to cloud servers, so the device needs less power and storage.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  MOBILE DEVICES (phone, tablet)
+        |
+  WIRELESS NETWORK (Wi-Fi / 4G / 5G)
+        |
+  MOBILE CLOUD GATEWAY
+        |
+  CLOUD SERVER: compute | storage | database
+        |
+  CLOUD APPLICATIONS
+</pre>
+
+      <h4>3. Approaches</h4>
+      <ul>
+        <li><b>Cloud-based execution</b> (processing on cloud).</li>
+        <li><b>Computation offloading</b> (heavy tasks shifted to server).</li>
+        <li><b>Cloud storage</b> (data kept remotely).</li>
+        <li><b>Hybrid execution</b> (split between device and cloud).</li>
+      </ul>
+
+      <h4>4. Example</h4>
+      <p>A phone uploads a photo to a cloud AI service, which recognises objects and returns the result within seconds.</p>
+
+      <h4>5. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> less device load, saves storage, supports heavy apps, central backup.</li>
+        <li><b>Limitations:</b> depends on network, latency, privacy and security, battery use during communication, data usage.</li>
+        <li><b>Applications:</b> mobile gaming, AI apps, mobile health, mobile banking, online education.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain Mobile Cloud Computing architecture, advantages and limitations.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.10 Inter-cloud Issues and Sky Computing</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>A. Inter-cloud computing</h4>
+      <p><b>Inter-cloud computing</b> is cooperation between two or more clouds, so one can use another's resources (sometimes called a "cloud of clouds"). It improves scalability, availability and flexibility.</p>
+      <ul>
+        <li><b>Issues:</b> interoperability (different APIs and formats), data portability, security of data in transit, identity across providers, SLA differences, latency, cost, vendor lock-in, resource scheduling.</li>
+        <li><b>Solutions:</b> standard APIs, portable formats, federated identity, unified monitoring, open standards and containers.</li>
+        <li><b>Example:</b> one cloud hosts the app and another holds backups; if the first fails, the app recovers on the second.</li>
+      </ul>
+
+      <h4>B. Sky computing</h4>
+      <p><b>Sky computing</b> provides a unified environment across multiple cloud providers through common interfaces and abstractions, so users are not tied to one cloud.</p>
+      <table>
+        <tr><th>Basis</th><th>Inter-cloud</th><th>Sky computing</th></tr>
+        <tr><td>Main idea</td><td>Cooperation between clouds</td><td>Unified environment across clouds</td></tr>
+        <tr><td>Focus</td><td>Cloud-to-cloud interaction</td><td>Common abstraction and user experience</td></tr>
+        <tr><td>Management</td><td>Coordination between clouds</td><td>Unified management layer</td></tr>
+      </table>
+<pre>
+  USER / APPLICATION
+        |
+  SKY LAYER (unified interface, broker, SLA)
+     |          |          |
+  Cloud A    Cloud B    Cloud C
+</pre>
+      <p><b>Characteristics:</b> unified interface, multi-cloud support, portability, resource abstraction, scalability, flexibility.</p>
+
+      <h4>C. Advantages, challenges and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> less dependence on one provider, flexibility, portability, better resource choice.</li>
+        <li><b>Challenges:</b> different APIs, orchestration complexity, security and identity, latency, cost, consistent policies.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> What is inter-cloud computing? Explain its challenges. Explain sky computing and its characteristics. How does inter-cloud communication work in sky computing? Compare cloud, inter-cloud and sky computing.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.11 Cloud Computing Platform and Anomaly Elastic Computing Platform</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>A. Cloud computing platform</h4>
+      <p>A <b>cloud platform</b> provides the hardware, software, infrastructure and services to develop, deploy, manage and run cloud applications: compute, storage, networking, virtualisation, management, security and development tools.</p>
+<pre>
+  CLOUD USERS
+     |
+  SaaS  (ready-to-use software)
+     |
+  PaaS  (development environment)
+     |
+  IaaS  (VMs, storage, network)
+     |
+  VIRTUALISATION LAYER
+     |
+  PHYSICAL HARDWARE
+</pre>
+      <ul>
+        <li><b>Types:</b> public (AWS, Azure, Google Cloud), private, hybrid, community.</li>
+        <li><b>Example:</b> a shop deploys VMs, stores images, hosts a database, configures networks, monitors and scales.</li>
+      </ul>
+
+      <h4>B. Anomaly Elastic Computing Platform <span class="label">Conceptual</span></h4>
+      <p>The syllabus names this platform without defining it, and no standard, widely documented platform with this name was found. The explanation below is therefore conceptual, built from two verified ideas:</p>
+      <ul>
+        <li><b>Elastic computing:</b> resources are added or removed automatically as demand changes.</li>
+        <li><b>Anomaly detection:</b> monitoring flags unusual CPU, memory, network or application behaviour.</li>
+      </ul>
+<pre>
+  CLOUD APPLICATION
+        |
+  PERFORMANCE MONITORING
+        |
+  ANOMALY DETECTION --> normal / anomaly
+        |
+  ELASTIC RESOURCE ALLOCATION (scale up / down)
+        |
+  CLOUD SERVICE
+</pre>
+      <p><b>Example:</b> during a sale, monitoring sees a sudden load rise; scaling adds servers; a suspicious spike from one source is flagged for investigation.</p>
+      <p><b>Advantages:</b> dynamic allocation, early detection of abnormal behaviour, better utilisation. <b>Limitations:</b> false alarms, extra cost from scaling, wrong thresholds. Verify the exact architecture in your prescribed textbook before writing it in the exam.</p>
+
+      <div class="pq"><b>Likely questions:</b> Explain cloud computing platform architecture. Describe the features and design of the anomaly elastic computing platform.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.12 Xen Cloud Platform (XCP)</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Xen Cloud Platform</b> is an open-source virtualisation platform built on the <b>Xen hypervisor</b>. It runs several operating systems on one physical server and provides VM management, networking and storage.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  CLOUD USERS
+      |
+  XCP MANAGEMENT TOOLS
+      |
+  XEN HYPERVISOR
+   |        |        |
+  VM1      VM2      VM3
+      |
+  PHYSICAL SERVER (CPU, RAM, storage, network)
+</pre>
+
+      <h4>3. Features and working</h4>
+      <ul>
+        <li><b>VM management:</b> create, start, stop, delete VMs.</li>
+        <li><b>Resource allocation</b> of CPU, memory and storage; <b>virtual networking</b>; <b>storage repositories</b>.</li>
+        <li><b>Live migration</b> between compatible hosts; centralised management.</li>
+        <li>Working: install XCP on a server, the hypervisor controls hardware, admin creates VMs, allocates resources, connects networks and monitors.</li>
+      </ul>
+
+      <h4>4. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> open source, efficient hardware use, VM isolation, supports many OSs.</li>
+        <li><b>Limitations:</b> needs virtualisation expertise, complex management, hardware compatibility checks.</li>
+        <li><b>Applications:</b> server consolidation, private cloud, virtual desktops, testing.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain Xen Cloud Platform.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.13 Eucalyptus</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Eucalyptus</b> is open-source software for building <b>private and hybrid clouds</b>. Its name stands for <i>Elastic Utility Computing Architecture for Linking Your Programs To Useful Systems</i>. It was designed to work with selected Amazon Web Services (AWS) interfaces.</p>
+
+      <h4>2. Labelled diagram: components</h4>
+<pre>
+  CLOUD USERS
+      |
+  CLOUD CONTROLLER (CLC)  - entry point, cloud-wide management
+      |
+  +---------------------+----------------------+
+  | CLUSTER CONTROLLER  | STORAGE CONTROLLER   | WALRUS (object storage)
+  | (CC)                | (SC, block storage)  |
+  +---------------------+----------------------+
+      |
+  NODE CONTROLLERS (NC) on each physical machine
+      |
+  VIRTUAL MACHINES
+</pre>
+
+      <h4>3. Components</h4>
+      <ul>
+        <li><b>Cloud Controller (CLC):</b> main entry point; manages cloud resources.</li>
+        <li><b>Cluster Controller (CC):</b> manages node groups and schedules VM instances.</li>
+        <li><b>Node Controller (NC):</b> controls VMs on one physical machine.</li>
+        <li><b>Storage Controller (SC):</b> block storage. <b>Walrus:</b> object storage.</li>
+      </ul>
+
+      <h4>4. Working</h4>
+      <p>A user asks for a VM; the CLC receives the request; the CC chooses a cluster; the NC creates the VM; the SC provides block storage and Walrus provides object storage; the user connects to the VM.</p>
+
+      <h4>5. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> private cloud on existing hardware, centralised control, hybrid support, flexible provisioning.</li>
+        <li><b>Limitations:</b> technical expertise needed, complex setup, smaller ecosystem than major public clouds.</li>
+        <li><b>Applications:</b> private clouds, enterprise computing, research, hybrid cloud.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain Eucalyptus architecture and its components. Compare Eucalyptus and OpenNebula.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.14 OpenNebula</span><span class="pri vh">Very High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>OpenNebula</b> is an open-source cloud and virtualisation management platform for <b>private, public and hybrid</b> clouds. It turns existing servers, storage and networks into a flexible cloud through one central management system.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  CLOUD USERS
+      |
+  OPENNEBULA FRONT-END (central management)
+      |
+  Compute manager | Storage manager | Network manager | Scheduler
+      |
+  VIRTUALISATION HOSTS (KVM, Xen, VMware via drivers)
+      |
+  VIRTUAL MACHINES
+</pre>
+
+      <h4>3. Main components</h4>
+      <ul>
+        <li><b>Front-end:</b> central control point.</li>
+        <li><b>Compute hosts</b> and <b>virtualisation drivers</b> that connect to supported hypervisors.</li>
+        <li><b>Storage, network and user management;</b> <b>scheduler</b> for VM placement; user interface.</li>
+      </ul>
+
+      <h4>4. Working</h4>
+      <p>The admin registers servers, storage and networks. Users request VMs. The scheduler picks hosts. VMs are deployed and managed centrally.</p>
+
+      <h4>5. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> open source, supports several hypervisors, central administration, private-cloud creation, better hardware use.</li>
+        <li><b>Limitations:</b> needs administration skill, complex configuration, careful planning for large deployments.</li>
+        <li><b>Applications:</b> private data centres, enterprise virtualisation, research, hybrid clouds, dev and test.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain OpenNebula architecture and working. Short note: OpenNebula (Dec 2025 Q8 d).</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.15 Nimbus</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Nimbus</b> is an open-source cloud toolkit built mainly for <b>scientific and research</b> computing. It provides IaaS-style virtual machines for research workloads.</p>
+
+      <h4>2. Working and features</h4>
+      <ul>
+        <li>A researcher requests resources; Nimbus provisions suitable VMs; the researcher runs the scientific application; resources are released afterwards.</li>
+        <li>Features: IaaS support, VM management, resource allocation, isolation, remote access.</li>
+      </ul>
+
+      <h4>3. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> flexible provisioning for science, remote research access, less need for dedicated machines.</li>
+        <li><b>Limitations:</b> needs virtualisation infrastructure and technical knowledge; smaller ecosystem than major clouds.</li>
+        <li><b>Applications:</b> scientific research, high-performance experiments, academic labs.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain the Nimbus cloud toolkit.</div>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.16 TPlatform <span class="label">Conceptual</span></span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <p>The syllabus lists TPlatform as a cloud platform but does not define it, and no verified public description was found. Do not invent its architecture in the exam. Write the general answer for a cloud platform (see 5.11 A):</p>
+      <ul>
+        <li><b>Role:</b> provisions compute and storage, provides an environment to deploy applications, manages resources, monitors performance, supports security and scaling.</li>
+        <li><b>Advantages:</b> flexible allocation, less infrastructure work, scalability, remote access.</li>
+        <li><b>Limitations:</b> needs proper configuration, security management, provider dependence.</li>
+      </ul>
+      <p><b>Action:</b> check the name and its details in your textbook or class notes.</p>
+    </div>
+  </details>
+
+  <details class="topic">
+    <summary><span>5.17 Apache Virtual Computing Lab (VCL)</span><span class="pri h">High</span></summary>
+    <div class="ans">
+      <h4>1. Definition and introduction</h4>
+      <p><b>Apache VCL</b> is an open-source system that manages and delivers remote access to computing environments (virtual machines and physical computers) on demand. Users reserve an environment and connect over the network.</p>
+
+      <h4>2. Labelled diagram</h4>
+<pre>
+  USERS (students / researchers)
+      |
+  VCL WEB PORTAL (request, reserve)
+      |
+  VCL MANAGEMENT & SCHEDULING
+      |
+  RESOURCE PROVISIONING
+      |
+  +-------------------+-------------------+
+  | Virtual machines  | Physical machines |
+  +-------------------+-------------------+
+      |
+  REMOTE USER ACCESS
+</pre>
+
+      <h4>3. Components and working</h4>
+      <ul>
+        <li><b>Web portal</b>, <b>management server</b>, <b>database</b> (users, resources, reservations), <b>provisioning system</b>, <b>scheduler</b>, <b>remote access</b>.</li>
+        <li>A student logs in, reserves an environment, VCL checks availability, provisions it, the student connects, and the resource returns to the pool afterwards.</li>
+      </ul>
+
+      <h4>4. Advantages, limitations and applications</h4>
+      <ul>
+        <li><b>Advantages:</b> no need for high-end personal PCs, remote lab access, better use of institute hardware, controlled allocation.</li>
+        <li><b>Limitations:</b> depends on the network, needs central administration, limited resources at peak times, setup expertise.</li>
+        <li><b>Applications:</b> university labs, remote practicals, research, software development labs, training institutes.</li>
+      </ul>
+
+      <div class="pq"><b>Likely questions:</b> Explain Apache Virtual Computing Lab. Short note: Apache Virtual Computing Lab (Jun 2025 Q8 iv).</div>
     </div>
   </details>
 </section>
